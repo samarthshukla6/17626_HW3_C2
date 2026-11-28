@@ -24,8 +24,13 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function click(page, name) {
   const ok = await page.evaluate((name) => {
+    // Match the visible text, the aria-label, or the first line of the button's text
+    // (some branches put a visually hidden name before the visible date).
     const b = [...document.querySelectorAll("button")].find(
-      (x) => x.innerText.trim() === name || x.getAttribute("aria-label") === name,
+      (x) =>
+        x.innerText.trim() === name ||
+        x.getAttribute("aria-label") === name ||
+        x.innerText.trim().split("\n")[0].trim() === name,
     );
     if (b) b.click();
     return Boolean(b);
@@ -61,6 +66,33 @@ async function scenario(page) {
   await page.evaluate(() => document.querySelector("form button[type=submit]").click());
   await sleep(400);
   await click(page, "Melissa");
+}
+
+async function submitRequest(page, when, reason) {
+  await click(page, "Request a change");
+  await setValue(page, "form input[type=datetime-local]", when);
+  await setValue(page, "form input:not([type])", reason);
+  await page.evaluate(() => document.querySelector("form button[type=submit]").click());
+  await sleep(400);
+}
+
+/** AC-3 data: Fri 20 Nov exchange moved to 17:00 and agreed; Sun 22 Nov change proposed
+ *  for 19:00; Melissa has opened the details of Jason's pending request; seen as Jason. */
+async function scenarioAc3(page) {
+  await page.goto(url, { waitUntil: "networkidle0" });
+  await page.evaluate(() => localStorage.clear());
+  await page.reload({ waitUntil: "networkidle0" });
+  await click(page, "Jason");
+  await submitRequest(page, "2026-11-20T17:00", "Earlier finish");
+  await click(page, "Melissa");
+  await click(page, "Accept");
+  await click(page, "Confirm");
+  await click(page, "Jason");
+  await click(page, "Open Sun 22 Nov");
+  await submitRequest(page, "2026-11-22T19:00", "Traffic on the way back");
+  await click(page, "Melissa");
+  await click(page, "Open details");
+  await click(page, "Jason");
 }
 
 /** Font size of the deepest visible element whose own text matches. */
@@ -124,11 +156,12 @@ for (const [w, h] of [[1440, 900], [375, 812]]) {
   };
 }
 
-// AC-3: screenshots for the manual five-question check, in greyscale and deuteranopia.
+// AC-3: screenshots for the manual five-question check, in greyscale and deuteranopia,
+// with the AC-3 data seen as Jason.
 const DEUTERANOPIA = "0.367 0.861 -0.228 0 0  0.280 0.673 0.047 0 0  -0.012 0.043 0.969 0 0  0 0 0 1 0";
 for (const [w, h] of [[1440, 900], [375, 812]]) {
   await page.setViewport({ width: w, height: h });
-  await scenario(page);
+  await scenarioAc3(page);
   await page.evaluate(() => { document.documentElement.style.filter = "grayscale(1)"; });
   await page.screenshot({ path: join(out, `ac3-greyscale-${w}.png`), fullPage: w < 1024 });
   await page.evaluate((m) => {
