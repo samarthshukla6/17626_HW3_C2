@@ -1,0 +1,10 @@
+{
+  "name": "a4-checks",
+  "private": true,
+  "type": "module",
+  "description": "Group-owned acceptance checks for A4-CR-4. Not part of the prototype.",
+  "devDependencies": {
+    "axe-core": "^4.10.0",
+    "puppeteer": "^23.0.0"
+  }
+}
