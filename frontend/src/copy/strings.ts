@@ -174,4 +174,36 @@ export const strings = {
       : `${dateTime}, ${whoseTimeBegins}'s weekend (court plan)`,
 
   demoControlsLabel: (): string => "Demo controls (testing aid, not part of the product)",
+
+  // A4-CR-4 (A4-FR-01, A4-FR-02, A4-FR-05): text for everything the calendar
+  // shows through colour, a picture or a dot. Same words for both parents.
+  weekdayFull: (mondayFirstIndex: number): string =>
+    ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][mondayFirstIndex],
+  weekdayShort: (mondayFirstIndex: number): string => ["Mo", "Tu", "We", "Th", "Fr", "Sa", "Su"][mondayFirstIndex],
+  parentCode: (parent: Parent): string => parent.charAt(0),
+  markerWord: (marker: CalendarMarker): string => MARKER_WORDS[marker],
+  markerCode: (marker: Exclude<CalendarMarker, "today">): string => MARKER_CODES[marker],
+  calendarDayDetails: (parent: Parent, markers: readonly CalendarMarker[]): string =>
+    [strings.parentsTime(parent), ...markers.map((m) => MARKER_WORDS[m])].join(", "),
+  calendarDayName: (label: string, parent: Parent, markers: readonly CalendarMarker[]): string =>
+    `${label}, ${strings.calendarDayDetails(parent, markers)}`,
+  openDay: (label: string): string => `Open ${label}`,
+  todayLegend: (label: string): string => `Today: ${label}`,
+  requestProgressLabel: (): string => "Progress of this request",
+};
+
+/** A4-CR-4: what each calendar marker is called and its visible one-letter code. */
+export type CalendarMarker = "exchange" | "pending" | "agreed" | "today";
+
+const MARKER_WORDS: Record<CalendarMarker, string> = {
+  exchange: "exchange",
+  pending: "change proposed",
+  agreed: "agreed change",
+  today: "today",
+};
+
+const MARKER_CODES: Record<Exclude<CalendarMarker, "today">, string> = {
+  exchange: "E",
+  pending: "P",
+  agreed: "A",
 };

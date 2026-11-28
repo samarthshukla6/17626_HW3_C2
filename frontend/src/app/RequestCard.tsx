@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { addDisputeNote, addFollowUp, editRequest, respond, withdrawRequest } from "../domain/requests";
 import type { ChangeRequestView } from "../domain/requests";
 import type { Parent } from "../domain/types";
@@ -22,6 +22,14 @@ type Step = "idle" | "accepting" | "declining" | "editing" | "following-up" | "d
  * Confirm two-action flow, Withdraw/Edit/Add-follow-up for the sender while
  * Pending, the four separately-shown timestamps, the overdue flag, and the
  * offline "saved on this device" label.
+ *
+ * A4-CR-4 (A4-FR-07, A4-FR-09, contract C4): the card is an article named by
+ * its summary, so a screen-reader user can jump between requests and hear
+ * whose request it is. Its progress is text. Focus follows the parent's
+ * action - Open details lands on the progress list, Accept on Confirm,
+ * Decline on Reason, Cancel back on the button that opened the step - so a
+ * parent who cannot see the screen still accepts in two actions. The
+ * recorded events (read, accept, decline) are exactly as before.
  */
 export function RequestCard({ request, viewer, onChanged }: RequestCardProps): React.ReactElement {
   const [step, setStep] = useState<Step>("idle");
@@ -32,6 +40,41 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
   const [followUpText, setFollowUpText] = useState("");
   const [disputeText, setDisputeText] = useState("");
   const [detailsOpen, setDetailsOpen] = useState(viewer === request.proposer);
+  const summaryId = useId();
+  const progressRef = useRef<HTMLUListElement>(null);
+  const confirmAcceptRef = useRef<HTMLButtonElement>(null);
+  const reasonRef = useRef<HTMLInputElement>(null);
+  const acceptRef = useRef<HTMLButtonElement>(null);
+  const declineRef = useRef<HTMLButtonElement>(null);
+  // Where focus should go after the next render, set only by the parent's own
+  // actions (never on the first render, so opening the page moves nothing).
+  const focusNext = useRef<"progress" | "confirm-accept" | "reason" | "accept" | "decline" | null>(null);
+
+  useEffect(() => {
+    const target = focusNext.current;
+    focusNext.current = null;
+    if (!target) {
+      return;
+    }
+    const refs = {
+      progress: progressRef,
+      "confirm-accept": confirmAcceptRef,
+      reason: reasonRef,
+      accept: acceptRef,
+      decline: declineRef,
+    };
+    refs[target].current?.focus();
+  }, [step, detailsOpen]);
+
+  function startStep(next: "accepting" | "declining"): void {
+    focusNext.current = next === "accepting" ? "confirm-accept" : "reason";
+    setStep(next);
+  }
+
+  function cancelRespond(from: "accepting" | "declining"): void {
+    focusNext.current = from === "accepting" ? "accept" : "decline";
+    setStep("idle");
+  }
 
   // T064: a queued (not-yet-sent) item isn't a real request on the server
   // yet - no action can target it until the server actually has it.
@@ -58,6 +101,7 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
     if (markedAny) {
       onChanged();
     }
+    focusNext.current = "progress";
     setDetailsOpen(true);
   }
 
@@ -118,10 +162,14 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
   }
 
   return (
-    <div className={`request-card request-card--${request.proposer.toLowerCase()}`} data-testid={`request-card-${request.id}`}>
+    <article
+      className={`request-card request-card--${request.proposer.toLowerCase()}`}
+      data-testid={`request-card-${request.id}`}
+      aria-labelledby={summaryId}
+    >
       <div className="request-card__top">
         <Avatar parent={request.proposer} size={36} />
-        <p className="request-card__summary">
+        <p id={summaryId} className="request-card__summary">
           {request.proposer} proposed {formatDateTime(request.proposedTime)} — {request.reason}
         </p>
       </div>
@@ -148,11 +196,16 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
           {request.overdue ? <p className="request-card__overdue">{strings.overdueFlag()}</p> : null}
           {request.status === "Lapsed" ? <p>{strings.lapsedMessage()}</p> : null}
           {viewer !== request.proposer && !detailsOpen ? (
-            <button type="button" onClick={openDetails}>
+            <button type="button" onClick={openDetails} aria-describedby={summaryId}>
               Open details
             </button>
           ) : null}
-          {detailsOpen ? <ul className="request-card__timestamps">
+          {detailsOpen ? <ul
+            ref={progressRef}
+            className="request-card__timestamps"
+            tabIndex={-1}
+            aria-label={strings.requestProgressLabel()}
+          >
             {items.map((item) => {
               const itemState = getDeliveryState(item.id);
               const deliveredEvent = allEvents.filter(
@@ -290,10 +343,10 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
 
       {canRespond && step === "idle" && (
         <div className="request-card__actions">
-          <button type="button" onClick={() => setStep("accepting")}>
+          <button type="button" ref={acceptRef} onClick={() => startStep("accepting")}>
             Accept
           </button>
-          <button type="button" onClick={() => setStep("declining")}>
+          <button type="button" ref={declineRef} onClick={() => startStep("declining")}>
             Decline
           </button>
         </div>
@@ -301,10 +354,10 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
 
       {canRespond && step === "accepting" && (
         <div className="request-card__confirm">
-          <button type="button" onClick={confirmAccept}>
+          <button type="button" ref={confirmAcceptRef} onClick={confirmAccept}>
             Confirm
           </button>
-          <button type="button" onClick={() => setStep("idle")}>
+          <button type="button" onClick={() => cancelRespond("accepting")}>
             Cancel
           </button>
         </div>
@@ -314,7 +367,7 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
         <div className="request-card__confirm">
           <label>
             Reason
-            <input value={reason} onChange={(e) => setReason(e.target.value)} />
+            <input ref={reasonRef} value={reason} onChange={(e) => setReason(e.target.value)} />
           </label>
           <label>
             <input
@@ -337,11 +390,11 @@ export function RequestCard({ request, viewer, onChanged }: RequestCardProps): R
           <button type="button" onClick={confirmDecline}>
             Confirm
           </button>
-          <button type="button" onClick={() => setStep("idle")}>
+          <button type="button" onClick={() => cancelRespond("declining")}>
             Cancel
           </button>
         </div>
       )}
-    </div>
+    </article>
   );
 }

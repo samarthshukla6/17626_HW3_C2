@@ -62,6 +62,10 @@ export function _resetAppSeed(): void {
  * the page itself never scrolls; long panels scroll inside themselves. Below
  * 1024px the panels stack (NFR-01, usable at 375px). Demo Controls stay in a
  * separate drawer, apart from the product.
+ *
+ * A4-CR-4 (A4-FR-15, research.md R9): panel bodies that scroll inside the
+ * desktop dashboard are keyboard-focusable groups named by their heading, so
+ * keyboard and screen-reader users can reach and scroll them.
  */
 export function App(): React.ReactElement {
   ensureSeeded();
@@ -204,7 +208,7 @@ export function App(): React.ReactElement {
             <Inbox size={18} /> {strings.requestsTitle()}
             {summary.waitingOnYou.length > 0 ? <span className="badge">{summary.waitingOnYou.length}</span> : null}
           </h2>
-          <div className="card__body">
+          <div className="card__body" tabIndex={0} role="group" aria-labelledby="requests-title">
             <Requests viewer={viewer} highlightId={highlightId} onChanged={onChanged} />
           </div>
         </section>
@@ -221,7 +225,7 @@ export function App(): React.ReactElement {
           <h2 id="exchange-title" className="card__title">
             <CalendarDays size={18} /> {strings.selectedExchangeTitle()}
           </h2>
-          <div className="card__body">
+          <div className="card__body" tabIndex={0} role="group" aria-labelledby="exchange-title">
             {activeId ? (
               <ExchangePanel
                 key={`${viewer}-${activeId}`}
@@ -237,7 +241,7 @@ export function App(): React.ReactElement {
           <h2 id="history-title" className="card__title">
             <ScrollText size={18} /> {strings.historyTitle()}
           </h2>
-          <div className="card__body">
+          <div className="card__body" tabIndex={0} role="group" aria-labelledby="history-title">
             <History />
           </div>
         </section>
