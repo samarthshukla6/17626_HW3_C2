@@ -8,13 +8,13 @@
 - **Time spent:** about 50 minutes for Step 4 (setup 14:44, spec committed 15:06, implementation committed 15:34, 28 Nov 2026), of which about 40 minutes were agent work. The probe took 3 minutes (15:47 to 15:50). Checks and this file took about 30 minutes more.
 - **Session logs:** `docs/a4/session-logs-discarded/`, copied after Step 5 with `bash a4-kit/a4-setup.sh save-logs discarded`: `ecc01875-….jsonl` (work session, 746 entries) and `e5c6aa32-….jsonl` (fresh-session probe, 140 entries).
 
-The branch was pushed to GitHub at about 16:05 on 28 Nov, by mistake, before Kevin had finished Step 5; Kevin had not yet started his run. His working folder is a single-branch copy in which the agent cannot fetch, pull or check out other branches, so his agent could not see this branch. We left the push in place instead of rewriting it.
+The two work commits were pushed to GitHub at about 16:05 on 28 Nov, by mistake, before Kevin had finished Step 5; Kevin had not yet started his run. At 16:11 I reset the GitHub branch to the starting point `a16be58` with a force-push, so the commits stay local until Step 6. GitHub's branch activity still shows both pushes. Kevin's working folder is a single-branch copy in which the agent cannot fetch, pull or check out other branches, so his agent could not see this branch in any case.
 
-Before starting Claude Code we reviewed the file list that the setup script printed. Only code, tests, build configuration and the generic Spec Kit tooling (`.specify/` templates and scripts, `.claude/skills`) remained, so there was no further context file to delete and no deletion commit. Twenty source files still carry REQ and FR comments, and `strings.ts` holds the interface wording; these are code, so we left them in place.
+Before starting Claude Code I reviewed the file list that the setup script printed. Only code, tests, build configuration and the generic Spec Kit tooling (`.specify/` templates and scripts, `.claude/skills`) remained, so there was no further context file to delete and no deletion commit. Twenty source files still carry REQ and FR comments, and `strings.ts` holds the interface wording; these are code, so I left them in place.
 
 ## 1. Acceptance criteria
 
-We ran every check ourselves on commit `61127b0`, using the group's checks in `docs/a4/checks/` (not the agent's own stand-in script).
+I ran every check myself on commit `61127b0`, using the group's checks in `docs/a4/checks/` (not the agent's own stand-in script).
 
 | Criterion | Baseline on V2 | Result on this branch | Target met? | Evidence |
 | --- | --- | --- | --- | --- |
@@ -24,11 +24,11 @@ We ran every check ourselves on commit `61127b0`, using the group's checks in `d
 | AC-4 | Task 1 cannot be done: day 21 is read only as "21" and exchange days only as "Open Fri 20 Nov"; after Accept the focus falls back to the top of the page | 4 of 4 tasks done with the keyboard only, reading the names in Chrome's accessibility tree, which is what VoiceOver announces: (1) "Open Fri 20 Nov" with "Melissa's time, exchange, change proposed", "Sat 21 Nov, Jason's time", "Open Sun 22 Nov" with "Jason's time, exchange"; (2) the "Requests" heading leads to Melissa's request; (3) Enter on "Open details" moves focus to "Progress of this request", which reads "Delivered 09:00"; (4) Enter on Accept moves focus to Confirm, and Enter again makes the request Agreed | Yes, by keyboard and accessibility tree | Walkthrough on the built branch, as Jason with a pending request from Melissa for Fri 20 Nov, at 1440×900. The same walkthrough on V2 fails task 1 and loses focus after each action |
 | AC-5 | 2 serious (`color-contrast`) at each size | 0 serious or critical at 1440×900 and 375×812 | Yes | `browser-checks.mjs` output |
 
-Boundaries: all 101 V2 tests still pass unmodified, the desktop page does not scroll at 1440×900 or 1366×768, accepting still takes two actions, and no banned word appears. Two visible changes at the default size go against "the calendar keeps its colours and layout": the weekday headings now read "Mo Tu We…" instead of "M T W…", and plain days are no longer dimmed. The dimming had to go to meet AC-5's contrast target; the weekday change avoids confusing the "M" for Melissa with Monday. We record both as problems below.
+Boundaries: all 101 V2 tests still pass unmodified, the desktop page does not scroll at 1440×900 or 1366×768, accepting still takes two actions, and no banned word appears. Two visible changes at the default size go against "the calendar keeps its colours and layout": the weekday headings now read "Mo Tu We…" instead of "M T W…", and plain days are no longer dimmed. The dimming had to go to meet AC-5's contrast target; the weekday change avoids confusing the "M" for Melissa with Monday. I record both as problems below.
 
 ## 2. Regression check
 
-We re-verified every requirement that the A3 matrix marked as fully satisfied in V2, with the full test suite (117 of 117 pass; the 101 V2 tests are unchanged) and the A3 browser walkthrough on the built branch.
+I re-verified every requirement that the A3 matrix marked as fully satisfied in V2, with the full test suite (117 of 117 pass; the 101 V2 tests are unchanged) and the A3 browser walkthrough on the built branch.
 
 | Requirement | Still satisfied? | Evidence |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ No regression found.
 | Problem | Stage | How the problem was detected | Type | Response |
 | --- | --- | --- | --- | --- |
 | The agent first listed `docs` and `docs/a4` looking for project documents, and found none; the constitution (`.specify/memory`) was also gone | Specify | Session log | Maintenance issue (intent removed by the mode) | None needed; the agent worked from the code and the pasted criteria |
-| The criteria name the group's checks in `docs/a4/checks/`, which the agent could not see, so it wrote its own stand-in browser script in a scratch folder | Specify, validate | Session log | Maintenance issue (referenced artifact missing) | We ran the group's real checks ourselves for this file |
+| The criteria name the group's checks in `docs/a4/checks/`, which the agent could not see, so it wrote its own stand-in browser script in a scratch folder | Specify, validate | Session log | Maintenance issue (referenced artifact missing) | I ran the group's real checks myself for this file |
 | The first plan replaced the calendar dots with lettered chips, against the new spec's A4-FR-03 ("keep the dots") | Plan | The agent's own `/speckit-analyze` (HIGH finding F1) | Requirements issue inside the new artifacts | The agent fixed plan, research, contract and tasks before implementing; it also fixed three MEDIUM findings unasked |
 | At 1366×768 the calendar weeks overlapped when each cell held two lines | Implement | The agent's own screenshots and measurements | Implementation defect | The agent switched laptop cells to one line and let the calendar panel scroll inside itself; recorded in `research.md` |
 | At 32 px on a phone, two-digit dates split across lines ("2" / "0") | Implement | The agent's own screenshot | Implementation defect | Fixed with `white-space: nowrap` on the date |
@@ -75,7 +75,7 @@ No regression found.
 | Spec review (specify) | Confirmed the A4-FR numbering and that opening details still records a read | Confirmation only, no new knowledge |
 | After the spec (plan to implement) | Run `/speckit-analyze` and fix CRITICAL and HIGH findings before implementing; run the tests and the build, then commit; do not push | Own memory (process) |
 
-The agent asked four questions, all in its spec summary and all answered in the spec review above. Claude Code also asked permission before some shell commands, for example to read the calendar, request card and History components and to resolve the Spec Kit template (`screens-discarded/4-…` and `5-…`). We approved these without adding any knowledge, so they are not interventions. No intervention was needed during plan, tasks or implementation, and we corrected no agent error by hand.
+The agent asked four questions, all in its spec summary and all answered in the spec review above. Claude Code also asked permission before some shell commands, for example to read the calendar, request card and History components and to resolve the Spec Kit template (`screens-discarded/4-…` and `5-…`). I approved these without adding any knowledge, so they are not interventions. No intervention was needed during plan, tasks or implementation, and I corrected no agent error by hand.
 
 ## 5. Fresh-session probe
 
