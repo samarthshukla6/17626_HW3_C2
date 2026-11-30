@@ -10,6 +10,8 @@ import type { CreatePayload, DomainEvent, EditPayload, Parent, ScheduleEntry } f
 export interface ScheduleRow {
   entry: ScheduleEntry;
   pendingLabel?: string;
+  /** A4-CR-4: the pending request itself, so the calendar can say what was proposed. */
+  pendingRequest?: ChangeRequestView;
   agreedChange?: { label: string; request: ChangeRequestView };
 }
 
@@ -32,6 +34,7 @@ export function getSchedule(): ScheduleRow[] {
     return {
       entry,
       pendingLabel: pending ? strings.changeProposedWaiting() : undefined,
+      pendingRequest: pending,
       agreedChange: agreed
         ? { label: strings.agreedChangeLabel(), request: agreed }
         : undefined,

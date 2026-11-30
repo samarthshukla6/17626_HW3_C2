@@ -1,4 +1,4 @@
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { getHomeSummary } from "../domain/record";
 import { listRequestsFor } from "../domain/requests";
 import type { Parent } from "../domain/types";
@@ -18,6 +18,14 @@ interface RequestsProps {
  */
 export function Requests({ viewer, highlightId, onChanged }: RequestsProps): React.ReactElement {
   const listRef = useRef<HTMLDivElement>(null);
+  // A4-CR-4 (AC-4): after Confirm, the card moves to "Other requests" with its
+  // new status. This polite live region says so to a screen reader user. It is
+  // per viewer, so it is cleared when the viewer changes.
+  const [announcement, setAnnouncement] = useState({ viewer, text: "" });
+  const announced = announcement.viewer === viewer ? announcement.text : "";
+  function announce(text: string): void {
+    setAnnouncement({ viewer, text });
+  }
   const summary = getHomeSummary(viewer);
   const waitingIds = new Set(summary.waitingOnYou.map((r) => r.id));
   const others = listRequestsFor(viewer)
@@ -34,13 +42,20 @@ export function Requests({ viewer, highlightId, onChanged }: RequestsProps): Rea
 
   return (
     <div ref={listRef} className="requests">
+      <p className="visually-hidden" aria-live="polite">{announced}</p>
       <h3 className="card__subtitle card__subtitle--first">{strings.waitingTitle()}</h3>
       {summary.waitingOnYou.length === 0 ? (
         <p className="nothing-waiting">{strings.nothingWaiting()}</p>
       ) : (
         summary.waitingOnYou.map((request) => (
           <div key={request.id} data-request-id={request.id}>
-            <RequestCard key={`${viewer}-${request.id}`} request={request} viewer={viewer} onChanged={onChanged} />
+            <RequestCard
+              key={`${viewer}-${request.id}`}
+              request={request}
+              viewer={viewer}
+              onChanged={onChanged}
+              onAnnounce={announce}
+            />
           </div>
         ))
       )}

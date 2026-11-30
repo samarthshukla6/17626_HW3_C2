@@ -151,6 +151,31 @@ export const strings = {
   noHistory: (): string => "No events yet.",
   demoControlsButton: (): string => "Demo controls",
 
+  // A4-CR-4: everything the calendar shows by colour, picture or dot is also
+  // given in words, on screen and in what a screen reader announces. The
+  // same words are used for both parents (FR-012).
+  parentInitial: (parent: Parent): string => parent.charAt(0),
+  calendarToday: (): string => "Today",
+  calendarTodayMarker: (): string => "today",
+  calendarExchangeMarker: (courtPlanTime: string): string => `exchange (court plan ${courtPlanTime})`,
+  calendarAgreedMarker: (newTime: string): string => `agreed change to ${newTime}`,
+  calendarProposedMarker: (proposedTime: string): string => `change proposed for ${proposedTime}`,
+  /** What a screen reader announces for one day: "Sat 21 Nov, Jason's time". */
+  calendarDayName: (date: string, parts: string[]): string => [date, ...parts].join(", "),
+  /** The same facts as a line of text under the calendar: "Fri 20 Nov: Melissa's time, ...". */
+  calendarDayNote: (date: string, parts: string[]): string => `${date}: ${parts.join(", ")}`,
+  calendarNotesLabel: (month: string): string => `Marked days, ${month}`,
+  previousMonth: (): string => "Previous month",
+  nextMonth: (): string => "Next month",
+  /** Text for the avatar on an upcoming-exchange button, which is otherwise only a picture. */
+  timeBegins: (parent: Parent, kind: "pickup" | "dropoff" = "pickup"): string =>
+    kind === "dropoff" ? `${parent}'s time begins` : `${parent}'s weekend begins`,
+  requestDetailsLabel: (proposer: Parent): string => `Details of ${proposer}'s request`,
+  respondedAnnouncement: (decision: "accept" | "decline", proposer: Parent): string =>
+    decision === "accept"
+      ? `You accepted ${proposer}'s request. Status: Agreed`
+      : `You declined ${proposer}'s request. Status: Declined`,
+
   writtenDeviceTime: (time: string): string => `Written ${time} (device time, not verified)`,
 
   receivedByServer: (time: string): string => `Received by server ${time}`,

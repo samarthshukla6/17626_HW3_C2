@@ -5,7 +5,8 @@
 :root {
   --ink: #1d2233;
   --ink-soft: #5d6478;
-  --ink-faint: #8d93a5;
+  /* A4-CR-4: was #8d93a5 (3.1:1 on white); now meets WCAG 2.1 AA 4.5:1. */
+  --ink-faint: #626a7e;
   --line: rgba(29, 34, 51, 0.08);
   --surface: rgba(255, 255, 255, 0.72);
   --surface-solid: #ffffff;
@@ -19,11 +20,17 @@
   --amber-soft: #fdf1dc;
   --ok: #2f9e6f;
   --ok-soft: #dff4ea;
+  --ok-ink: #1a6e4b; /* text on --ok-soft, 4.6:1 or more */
   --off: #c2584c;
   --off-soft: #fbe3df;
+  --off-ink: #a13d32; /* text on --off-soft, 5.3:1 */
+  --amber-ink: #7d5512; /* text on --amber-soft, 5.9:1 */
   --radius: 20px;
   --shadow: 0 1px 2px rgba(29, 34, 51, 0.04), 0 12px 32px -12px rgba(48, 52, 120, 0.18);
-  font: 15px/1.45 "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  /* A4-CR-4: sizes are in rem, so all text follows the parent's browser text
+     size. The root stays at the browser default (100%) and body text is
+     15px at the default 16px, exactly as before. */
+  font: 100%/1.45 "Inter Variable", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   color: var(--ink);
   color-scheme: light;
   -webkit-font-smoothing: antialiased;
@@ -45,10 +52,12 @@ body {
   background-attachment: fixed;
 }
 
+body { font-size: 0.9375rem; }
+
 #root { width: 100%; }
 
 p { margin: 0; }
-h2 { font-size: 18px; margin: 0 0 12px; letter-spacing: -0.01em; }
+h2 { font-size: 1.125rem; margin: 0 0 12px; letter-spacing: -0.01em; }
 
 .visually-hidden {
   position: absolute !important;
@@ -97,7 +106,7 @@ input[type="checkbox"] { width: auto; margin: 0 8px 0 0; accent-color: var(--acc
 
 label {
   display: block;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 550;
   color: var(--ink-soft);
   margin: 8px 0;
@@ -112,26 +121,27 @@ label {
   gap: 6px;
   padding: 5px 11px;
   border-radius: 999px;
-  font-size: 13px;
+  font-size: 0.8125rem;
   font-weight: 550;
   background: var(--surface-solid);
   border: 1px solid var(--line);
   color: var(--ink-soft);
-  white-space: nowrap;
+  max-width: 100%;
 }
 .chip--accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
-.chip--ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
-.chip--off { background: var(--off-soft); color: var(--off); border-color: transparent; }
+.chip--ok { background: var(--ok-soft); color: var(--ok-ink); border-color: transparent; }
+.chip--off { background: var(--off-soft); color: var(--off-ink); border-color: transparent; }
 
-.chip-button { padding: 6px 12px; border-radius: 999px; font-size: 13px; }
+.chip-button { padding: 6px 12px; border-radius: 999px; font-size: 0.8125rem; }
 
 .badge {
   margin-left: auto;
-  min-width: 22px; height: 22px;
+  min-width: 1.834em; height: 1.834em; /* 22px at the default text size */
+  padding: 0 0.3em;
   border-radius: 999px;
   display: inline-grid; place-items: center;
   background: var(--accent); color: #fff;
-  font-size: 12px; font-weight: 700;
+  font-size: 0.75rem; font-weight: 700;
 }
 
 .avatar { border-radius: 50%; flex: none; box-shadow: 0 0 0 2px #fff, 0 4px 12px -4px rgba(29, 34, 51, 0.25); }
@@ -169,7 +179,7 @@ label {
 }
 .brand__mark svg { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; }
 .brand__name { display: block; font-weight: 750; letter-spacing: -0.02em; }
-.brand__tagline { display: block; font-size: 12px; color: var(--ink-faint); }
+.brand__tagline { display: block; font-size: 0.75rem; color: var(--ink-faint); }
 
 .viewing-as {
   display: flex;
@@ -180,13 +190,13 @@ label {
   background: rgba(255, 255, 255, 0.7);
   border: 1px solid var(--line);
 }
-.viewing-as__current { font-size: 12px; font-weight: 600; color: var(--ink-faint); white-space: nowrap; }
+.viewing-as__current { font-size: 0.75rem; font-weight: 600; color: var(--ink-faint); white-space: nowrap; }
 .viewing-as__options { display: flex; gap: 4px; }
-.viewing-as__option { justify-content: center; padding: 4px 12px 4px 4px; gap: 6px; font-size: 14px; border-radius: 12px; background: transparent; min-width: 0; }
+.viewing-as__option { justify-content: center; padding: 4px 12px 4px 4px; gap: 6px; font-size: 0.875rem; border-radius: 12px; background: transparent; min-width: 0; }
 .viewing-as__option .avatar { width: 26px; height: 26px; }
 .viewing-as__selected { background: var(--surface-solid); border-color: rgba(91, 91, 214, 0.45); box-shadow: 0 6px 16px -8px rgba(91, 91, 214, 0.55); }
 
-.demo-toggle { border-style: dashed; color: var(--ink-soft); background: transparent; padding: 6px 12px; font-size: 13px; }
+.demo-toggle { border-style: dashed; color: var(--ink-soft); background: transparent; padding: 6px 12px; font-size: 0.8125rem; }
 
 /* Confirmation for the parent who submitted (T085). Floats over the
    dashboard so it never pushes the panels around. */
@@ -198,7 +208,7 @@ label {
   border-radius: 14px;
   background: #e8f7ef;
   border: 1px solid rgba(31, 157, 98, 0.3);
-  color: var(--ok);
+  color: var(--ok-ink);
   font-weight: 650;
   box-shadow: 0 16px 30px -16px rgba(29, 34, 51, 0.35);
   animation: rise 0.3s ease-out;
@@ -218,10 +228,10 @@ label {
   animation: rise 0.35s ease-out both;
 }
 .card { display: flex; flex-direction: column; min-height: 0; }
-.card__title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 15px; color: var(--ink); margin: 0 0 10px; letter-spacing: -0.01em; }
-.card__hint { font-size: 12.5px; color: var(--ink-faint); margin: -4px 0 8px; }
+.card__title { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 0.9375rem; color: var(--ink); margin: 0 0 10px; letter-spacing: -0.01em; }
+.card__hint { font-size: 0.78125rem; color: var(--ink-faint); margin: -4px 0 8px; }
 .card__title svg { color: var(--accent); }
-.card__subtitle { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin: 14px 0 8px; }
+.card__subtitle { font-size: 0.71875rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--ink-faint); margin: 14px 0 8px; }
 .card__subtitle--first { margin-top: 0; }
 .card__body { min-height: 0; overflow: auto; flex: 1; padding-right: 2px; }
 
@@ -248,15 +258,15 @@ label {
 .hero { display: flex; align-items: center; gap: 16px; }
 .hero__avatar { width: 64px; height: 64px; }
 .hero__body { min-width: 0; flex: 1; }
-.hero__eyebrow { font-size: 12.5px; font-weight: 600; color: var(--ink-faint); }
-.hero__line { font-size: 17px; font-weight: 680; letter-spacing: -0.01em; margin-top: 2px; }
+.hero__eyebrow { font-size: 0.78125rem; font-weight: 600; color: var(--ink-faint); }
+.hero__line { font-size: 1.0625rem; font-weight: 680; letter-spacing: -0.01em; margin-top: 2px; }
 .hero__chips { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
 
 .upcoming { list-style: none; margin: 0; padding: 0 0 0 16px; border-left: 1px dashed var(--line); display: grid; gap: 6px; }
-.upcoming__item { font-size: 13px; padding: 5px 10px 5px 5px; border-radius: 12px; background: rgba(255, 255, 255, 0.75); gap: 8px; width: 100%; justify-content: flex-start; white-space: nowrap; }
+.upcoming__item { font-size: 0.8125rem; padding: 5px 10px 5px 5px; border-radius: 12px; background: rgba(255, 255, 255, 0.75); gap: 8px; width: 100%; justify-content: flex-start; text-align: left; }
 .upcoming__item--active { border-color: rgba(91, 91, 214, 0.5); box-shadow: 0 0 0 3px rgba(91, 91, 214, 0.12); }
 
-.nothing-waiting { padding: 10px 12px; border-radius: 12px; background: var(--ok-soft); color: var(--ok); font-weight: 600; font-size: 14px; }
+.nothing-waiting { padding: 10px 12px; border-radius: 12px; background: var(--ok-soft); color: var(--ok-ink); font-weight: 600; font-size: 0.875rem; }
 .requests { display: grid; gap: 10px; align-content: start; }
 .requests > .card__subtitle { margin: 6px 0 -2px; }
 .requests > .card__subtitle--first { margin-top: 0; }
@@ -265,10 +275,10 @@ label {
 .exchange { display: grid; gap: 10px; align-content: start; }
 .exchange__head { display: flex; gap: 12px; align-items: center; }
 .exchange__titles { min-width: 0; }
-.exchange__original { font-weight: 700; font-size: 15px; }
-.exchange__meta { display: flex; align-items: center; gap: 4px; font-size: 12.5px; color: var(--ink-faint); margin-top: 2px; }
-.exchange__pending { font-size: 13px; font-weight: 600; color: #9a6a17; background: var(--amber-soft); padding: 5px 10px; border-radius: 10px; }
-.exchange__agreed { display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ok); background: var(--ok-soft); padding: 5px 10px; border-radius: 10px; }
+.exchange__original { font-weight: 700; font-size: 0.9375rem; }
+.exchange__meta { display: flex; align-items: center; gap: 4px; font-size: 0.78125rem; color: var(--ink-faint); margin-top: 2px; }
+.exchange__pending { font-size: 0.8125rem; font-weight: 600; color: var(--amber-ink); background: var(--amber-soft); padding: 5px 10px; border-radius: 10px; }
+.exchange__agreed { display: flex; align-items: center; gap: 6px; font-size: 0.8125rem; font-weight: 600; color: var(--ok-ink); background: var(--ok-soft); padding: 5px 10px; border-radius: 10px; }
 .exchange .card__subtitle { margin: 4px 0 -4px; }
 .button-primary { background: var(--accent); color: #fff; border-color: transparent; justify-content: center; box-shadow: 0 10px 20px -12px rgba(91, 91, 214, 0.9); }
 .button-primary:hover { background: #4b4bc4; color: #fff; }
@@ -282,20 +292,45 @@ label {
 
 .calendar__head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
 .calendar__month { font-weight: 700; }
-.calendar__grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; }
-.calendar__weekday { text-align: center; font-size: 11px; font-weight: 700; color: var(--ink-faint); padding-bottom: 2px; }
+.calendar__grid { display: grid; gap: 4px; }
+/* A4-CR-4: the month is a table (rows of 7 cells) for screen readers; each
+   row is its own 7-column grid, so it looks exactly as before. minmax(0, 1fr)
+   keeps the seven columns inside the card at any text size. */
+.calendar__week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; }
+.calendar__cell { display: grid; min-width: 0; aspect-ratio: 1.6; }
+/* The coloured day (a button on exchange days) and the text on top of it
+   share the cell. The text layer is aria-hidden and ignores the pointer, so
+   the button keeps its name ("Open Fri 20 Nov") and its whole area. */
+.calendar__cell > .calendar__day, .calendar__cell > .calendar__face { grid-area: 1 / 1; }
+.calendar__face {
+  position: relative; z-index: 1;
+  display: flex; flex-wrap: wrap; align-items: baseline; align-content: center; justify-content: center;
+  gap: 0 0.2em; padding: 1px 2px; min-width: 0;
+  pointer-events: none;
+  font-size: 0.75rem; font-weight: 500;
+  transition: transform 0.12s ease;
+}
+.calendar__face--button { font-size: 0.9375rem; font-weight: 700; }
+.calendar__face--melissa { color: #9a4a39; }
+.calendar__face--jason { color: #1d6f66; }
+.calendar__day--selected + .calendar__face { color: #fff; }
+.calendar__day--button:hover + .calendar__face { transform: translateY(-1px); }
+.calendar__weekday { text-align: center; font-size: 0.6875rem; font-weight: 700; color: var(--ink-faint); padding-bottom: 2px; }
 .calendar__day {
   position: relative;
-  aspect-ratio: 1.6;
-  display: grid; place-items: center;
+  display: block;
   border-radius: 10px;
-  font-size: 12px; font-weight: 600;
 }
+/* Whose time it is, as text: the parent's initial next to the date. */
+.calendar__who { font-size: 0.8em; font-weight: 700; line-height: 1; }
 .calendar__day--melissa { background: var(--melissa-soft); color: #9a4a39; }
 .calendar__day--jason { background: var(--jason-soft); color: #1d6f66; }
 .calendar__day--today { box-shadow: inset 0 0 0 2px var(--accent); }
-.calendar__day:not(.calendar__day--button) { opacity: 0.72; font-weight: 500; }
-.calendar__day--button { border: none; padding: 0; justify-content: center; cursor: pointer; font: inherit; font-weight: 700; transition: transform 0.12s ease, box-shadow 0.12s ease; }
+/* Days without an exchange stay quieter than exchange days, but through a
+   paler background rather than opacity, so their text keeps a 4.5:1 contrast. */
+.calendar__day.calendar__day--melissa:not(.calendar__day--button) { background: color-mix(in srgb, var(--melissa-soft) 72%, #fff); }
+.calendar__day.calendar__day--jason:not(.calendar__day--button) { background: color-mix(in srgb, var(--jason-soft) 72%, #fff); }
+.calendar__day--button { border: none; padding: 0; align-self: stretch; justify-self: stretch; cursor: pointer; transition: transform 0.12s ease, box-shadow 0.12s ease; }
 .calendar__day--button:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -8px rgba(29, 34, 51, 0.45); }
 .calendar__day--button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .calendar__day--selected, .calendar__day--selected:hover { background: var(--accent); color: #fff; box-shadow: 0 8px 18px -8px rgba(91, 91, 214, 0.9); }
@@ -307,21 +342,24 @@ label {
 .calendar__day--exchange::after { bottom: 3px; background: var(--accent); }
 .calendar__day--pending::before { top: 3px; right: 4px; background: var(--amber); }
 .calendar__day--agreed::before { top: 3px; left: 4px; background: var(--ok); }
-.calendar__legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 12px; color: var(--ink-soft); }
+.calendar__legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 10px; font-size: 0.75rem; color: var(--ink-soft); }
 .calendar__legend span { display: inline-flex; align-items: center; gap: 6px; }
 .calendar__legend .avatar { box-shadow: none; }
 .legend-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
 .legend-dot--exchange { background: var(--accent); }
 .legend-dot--pending { background: var(--amber); }
 .legend-dot--agreed { background: var(--ok); }
+.legend-ring { width: 14px; height: 10px; border-radius: 4px; display: inline-block; box-shadow: inset 0 0 0 2px var(--accent); }
+.calendar__key { display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.25em; border-radius: 6px; font-weight: 700; }
+.calendar__notes { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 2px; font-size: 0.75rem; font-weight: 600; color: var(--ink-soft); }
 
 /* ---------- timelines ---------- */
 
 .timeline { list-style: none; margin: 0; padding: 0; position: relative; }
 .timeline-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; position: relative; }
 .timeline-item + .timeline-item { border-top: 1px dashed var(--line); }
-.timeline-item__description { font-weight: 600; font-size: 14px; }
-.timeline-item__time { font-size: 12px; color: var(--ink-faint); }
+.timeline-item__description { font-weight: 600; font-size: 0.875rem; }
+.timeline-item__time { font-size: 0.75rem; color: var(--ink-faint); }
 .timeline-item { flex-wrap: wrap; }
 .timeline-item__time { margin-left: auto; }
 
@@ -343,22 +381,22 @@ label {
 .request-card--melissa { border-left-color: var(--melissa); }
 .request-card--jason { border-left-color: var(--jason); }
 .request-card__top { display: flex; gap: 10px; align-items: center; }
-.request-card__summary { font-weight: 600; }
+.request-card__summary { font-weight: 600; font-size: inherit; margin: 0; letter-spacing: normal; }
 
 .status {
   align-self: flex-start;
-  font-size: 12px; font-weight: 700;
+  font-size: 0.75rem; font-weight: 700;
   padding: 3px 10px; border-radius: 999px;
   background: var(--accent-soft); color: var(--accent);
 }
-.status--agreed { background: var(--ok-soft); color: var(--ok); }
+.status--agreed { background: var(--ok-soft); color: var(--ok-ink); }
 .status--declined, .status--withdrawn, .status--lapsed { background: #eef0f4; color: var(--ink-soft); }
-.status--unsent { background: var(--amber-soft); color: #9a6a17; }
+.status--unsent { background: var(--amber-soft); color: var(--amber-ink); }
 
 .request-card__notice-row { display: flex; align-items: center; gap: 10px; }
-.request-card__notice { font-weight: 600; font-size: 14px; }
-.request-card__notice-context, .request-card__overdue { font-size: 13px; color: var(--ink-soft); }
-.request-card__overdue { color: #9a6a17; font-weight: 600; }
+.request-card__notice { font-weight: 600; font-size: 0.875rem; }
+.request-card__notice-context, .request-card__overdue { font-size: 0.8125rem; color: var(--ink-soft); }
+.request-card__overdue { color: var(--amber-ink); font-weight: 600; }
 
 .notice-gauge { flex: none; }
 .notice-gauge__track { fill: none; stroke: #e7e8f0; stroke-width: 7; stroke-linecap: round; }
@@ -367,7 +405,7 @@ label {
 .notice-gauge__mark { stroke: var(--ink-faint); stroke-width: 2; }
 .notice-gauge__text { font-size: 11px; font-weight: 700; fill: var(--ink); }
 
-.request-card__saved { padding: 10px 12px; border-radius: 12px; background: var(--amber-soft); color: #7d5512; font-size: 13px; font-weight: 600; display: grid; gap: 2px; }
+.request-card__saved { padding: 10px 12px; border-radius: 12px; background: var(--amber-soft); color: #7d5512; font-size: 0.8125rem; font-weight: 600; display: grid; gap: 2px; }
 
 .request-card__timestamps { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .request-card__item {
@@ -375,7 +413,7 @@ label {
   padding: 8px 10px 8px 26px;
   border-radius: 12px;
   background: #f7f8fc;
-  font-size: 13px; color: var(--ink-soft);
+  font-size: 0.8125rem; color: var(--ink-soft);
   position: relative;
 }
 .request-card__item::before {
@@ -388,7 +426,7 @@ label {
 
 .request-card__emergency { padding: 10px 12px; border-radius: 12px; background: var(--off-soft); color: #8d3a30; font-weight: 600; display: grid; gap: 8px; }
 .request-card__emergency button { justify-self: start; }
-.request-card > button { align-self: flex-start; padding: 6px 12px; font-size: 13px; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+.request-card > button { align-self: flex-start; padding: 6px 12px; font-size: 0.8125rem; background: var(--accent-soft); color: var(--accent); border-color: transparent; }
 
 .request-card__actions, .request-card__withdraw, .request-card__confirm { display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end; }
 .request-card__confirm label { flex: 1 1 100%; margin: 0; }
@@ -397,10 +435,10 @@ label {
 /* ---------- request form ---------- */
 
 .request-form { display: grid; gap: 2px; padding: 12px; border-radius: 14px; background: #f7f8fc; }
-.request-form h3 { margin: 0 0 4px; font-size: 14px; }
+.request-form h3 { margin: 0 0 4px; font-size: 0.875rem; }
 .request-form button[type="submit"] { margin-top: 8px; background: var(--accent); color: #fff; border-color: transparent; justify-content: center; }
-.request-form__error { color: var(--off); font-weight: 600; font-size: 13px; }
-.request-form__saved { color: #9a6a17; font-weight: 600; font-size: 13px; }
+.request-form__error { color: var(--off-ink); font-weight: 600; font-size: 0.8125rem; }
+.request-form__saved { color: var(--amber-ink); font-weight: 600; font-size: 0.8125rem; }
 
 /* ---------- demo controls drawer ---------- */
 
@@ -419,30 +457,30 @@ label {
 }
 .drawer__close { position: absolute; top: 14px; right: 14px; }
 @keyframes slide { from { opacity: 0; transform: translateX(16px); } to { opacity: 1; transform: none; } }
-.demo-controls h2 { font-size: 15px; padding-right: 40px; }
+.demo-controls h2 { font-size: 0.9375rem; padding-right: 40px; }
 .demo-controls fieldset { border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; margin: 10px 0; display: flex; flex-wrap: wrap; gap: 6px; }
-.demo-controls legend { font-size: 12px; font-weight: 700; color: var(--ink-faint); padding: 0 4px; }
+.demo-controls legend { font-size: 0.75rem; font-weight: 700; color: var(--ink-faint); padding: 0 4px; }
 .demo-controls > button { margin: 4px 4px 0 0; }
 
 /* ---------- desktop: fixed dashboard, nothing scrolls the page ---------- */
 
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   html, body { height: 100%; overflow: hidden; }
   .shell { height: 100vh; min-height: 0; }
   .dashboard { flex: 1; min-height: 0; }
   .card--requests, .card--calendar, .card--exchange, .card--history { min-height: 0; overflow: hidden; }
   .calendar { flex: 1; min-height: 0; display: flex; flex-direction: column; }
   .calendar__grid { flex: 1; min-height: 0; grid-template-rows: auto; grid-auto-rows: minmax(0, 1fr); }
-  .calendar__day { aspect-ratio: auto; height: auto; min-height: 22px; }
+  .calendar__cell { aspect-ratio: auto; min-height: 22px; }
 }
 
-@media (min-width: 1024px) and (max-width: 1279px) {
+@media (min-width: 64em) and (max-width: 79.9375em) {
   .upcoming { display: none; }
 }
 
 /* ---------- tablets and phones: the same panels, stacked ---------- */
 
-@media (max-width: 1023px) {
+@media (max-width: 63.9375em) {
   .shell { padding: 10px; gap: 10px; }
   .topbar { gap: 10px; }
   .topbar__chips { margin-left: 0; }
@@ -455,14 +493,14 @@ label {
   .toast { top: auto; bottom: 16px; width: max-content; max-width: calc(100vw - 24px); }
 }
 
-@media (max-width: 560px) {
+@media (max-width: 35em) {
   .shell { padding: 8px; }
   .viewing-as { width: 100%; flex-wrap: wrap; justify-content: space-between; padding: 8px; }
   .viewing-as__options { flex: 1; justify-content: flex-end; }
-  .calendar__day--button { min-height: 32px; }
+  .calendar__cell--button > .calendar__day { min-height: 32px; }
   .hero { flex-wrap: wrap; }
   .hero__avatar { width: 52px; height: 52px; }
-  .upcoming { padding: 10px 0 0; border-left: none; border-top: 1px dashed var(--line); width: 100%; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  .upcoming { padding: 10px 0 0; border-left: none; border-top: 1px dashed var(--line); width: 100%; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.75rem), 1fr)); }
   .card-grid { grid-template-columns: 1fr; }
   .timeline-item__time { margin-left: 32px; }
 }

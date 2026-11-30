@@ -186,6 +186,8 @@ export function App(): React.ReactElement {
                       <button
                         type="button"
                         className={`upcoming__item${entry.id === activeId ? " upcoming__item--active" : ""}`}
+                        // A4-CR-4: the avatar is the only sign of whose time begins.
+                        aria-label={`${formatDateTime(entry.startDateTime)}, ${strings.timeBegins(entry.whoseTimeBegins, entry.kind)}`}
                         onClick={() => selectExchange(entry.id)}
                       >
                         <Avatar parent={entry.whoseTimeBegins} size={22} />
