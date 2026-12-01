@@ -125,11 +125,13 @@ flowchart TD
   R12 -. "X-4 outcome wording" .- DEF
   R12 -. "X-6 tone warning, unresolved" .- DEF
 
+  SP8 --> R15["FR-015 (A4-CR-4)<br/>readable without colour,<br/>pictures or small text"]
+
   classDef sprint fill:#e8f0ff,stroke:#3b5bdb,color:#000
   classDef req fill:#ffffff,stroke:#555,color:#000
   classDef deferred fill:#eeeeee,stroke:#999,color:#555
   class SP0,SP1,SP2,SP3,SP4,SP5,SP6,SP7,SP8,SP9 sprint
-  class R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14 req
+  class R01,R02,R03,R04,R05,R06,R07,R08,R09,R10,R11,R12,R13,R14,R15 req
   class DEF deferred
   linkStyle 26,27,28,29,30,31 stroke:#d9480f,stroke-dasharray:5 5
 ```
@@ -281,3 +283,30 @@ Using V2 in the browser found four more implementation defects (F-11 to F-14 in 
 When we reviewed the deployed V2 as Melissa would use it, answering one question still meant moving between Home, Schedule, Requests and History, and the calendar could not be clicked. This goes against SP-2 ("current state and waiting actions visible at once"), which came from Melissa wanting things "without digging through menus" (E-07). Ruth said the same from the mediator's side: upcoming exchanges, recent changes, expenses and messages "visible together" (E-76). Expenses stay deferred (slice E), so only the first three apply here. In the same answer as E-07, Melissa also asked for the message, calendar and expense areas to be "clearly separated" (E-77). One screen does not have to mean one blended list, so we kept each area as its own labelled panel.
 
 The goals were right and the spec was wrong. FR-002 told us to build separate areas and FR-003 told us to "open Requests" after a submission. We changed both before touching code. FR-002 now asks for one screen with labelled Schedule, Requests and History panels, a calendar on which choosing an exchange shows its entry, its whole history (SP-9, REQ-13) and the request form (SP-3). No goal, conflict or assumption changed. FR-012 still applies to the new layout: the calendar shows whose time each day is and never counts anything either parent did.
+
+## 9. Revisions for Assignment 4 (living spec)
+
+### 9.1 Change request A4-CR-4 (Ruth, family mediator)
+
+Ruth: "Some parents I work with read their phones with very large text or have the screen read aloud to them. In this app, whose weekend it is and how far a message got seem to come across mostly through colours and little pictures." Her reason: a parent who cannot follow the calendar or the delivery steps cannot check the record, and a record that only one parent can read is not neutral evidence in mediation.
+
+No new sprint goal is needed. The request refines SP-8 ("the record is neutral and the same for both parents"): until now "the same" meant the same words and rules (REQ-12), and A4-CR-4 adds that both parents must be able to read them, whatever their eyesight or text size. It also supports SP-2 and SP-6, because the schedule and the delivery times have to be readable before they help anyone. It becomes FR-015 in `spec.md`, with acceptance criteria AC-1 to AC-5 as SC-008 to SC-012. It is the first requirement that does not come from `docs/initial-spec.md`, so the constitution was amended (v1.1.0) to let an approved, documented change request extend the original requirements. REQ-01 to REQ-14 and `docs/initial-spec.md` are unchanged.
+
+The diagram in section 4 now has FR-015 under SP-8. No conflict X-1 to X-7 changes. FR-015 must not weaken X-4 or REQ-12: the added words are the same for both parents, and Melissa's and Jason's colours stay distinct and equally prominent.
+
+Process note: in this repository the code for A4-CR-4 was committed before the spec, goal model, plan and tasks were revised. The documents were brought up to date afterwards. The revision history in `spec.md` records this.
+
+### 9.2 Assumptions added for A4-CR-4
+
+| ID | Assumption | Why we needed it | Used in |
+|---|---|---|---|
+| A-16 | On the calendar, a day belongs to the parent whose time it is at 12:00 that day under the court plan. The Friday pickup day is Melissa's and the Sunday drop-off day is Jason's. | AC-1 needs one parent named per day, and an exchange day has two. This is how the V2 calendar already coloured days, and it gives the values AC-1 expects. No stakeholder has confirmed it. | FR-015 (A4-CR-4) |
+| A-17 | "Text size" means the default font size the parent sets in their browser, not page zoom. | AC-2 measures the browser font-size setting, so the requirement needs the same meaning. | FR-015 (A4-CR-4) |
+
+### 9.3 Open question added for A4-CR-4
+
+| ID | Question | Ask | Comes from |
+|---|---|---|---|
+| Q-7 | When an agreed change moves an exchange to a different day, should the calendar show whose time each day is from the agreed time or from the court plan? | Melissa, Jason, Ruth | A-16, FR-015 |
+
+Q-7 stays open. A-16 only covers changes that keep the exchange on the same day, like AC-1's move from 18:00 to 17:00 on Fri 20 Nov. Q-1 to Q-6 are unchanged.

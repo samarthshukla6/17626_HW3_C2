@@ -251,7 +251,7 @@ of request or record entry.
 - An exchange day, where one parent's time ends and the other's begins: the calendar names one
   parent for the whole day (A-16), so Fri 20 Nov is Melissa's time and Sun 22 Nov is Jason's.
 - An agreed change that moves an exchange to a different day: which parent the days in between
-  belong to is not yet defined [NEEDS CLARIFICATION: Q-5] (User Story 6).
+  belong to is not yet defined [NEEDS CLARIFICATION: Q-7] (User Story 6).
 - Text larger than twice the default: FR-015 is only measured up to twice the default.
 - Enlarged text on a laptop: the panels may stack and the page may scroll vertically, as it
   already does on a phone; it is still one screen with no navigation (FR-002, FR-015).
@@ -504,7 +504,7 @@ November 2026 shown.
   - *What is measured*: whether a teammate who did not build the branch answers five questions
     from the screen alone: (1) whose time is Sat 21 Nov, (2) which day has a proposed change,
     (3) which day has an agreed change, (4) has Jason's request been delivered, (5) has it been
-    read. Data: the SC-008 data, plus Melissa having opened the details of Jason's pending
+    read. Data: the AC-1 data, plus Melissa having opened the details of Jason's pending
     request. Seen as Jason on a 1440×900 laptop and a 375×812 phone, network online.
   - *How*: manual. Run `docs/a4/checks/browser-checks.mjs`, which saves greyscale and
     deuteranopia screenshots of both sizes to `docs/a4/checks/out-<label>/`, or apply the same
@@ -802,12 +802,17 @@ Scenario: No serious accessibility violations on the first screen (AC-5)
 - V2 verification, F-15: FR-002 and FR-003 now put the Schedule, Requests and History areas on one screen as separate panels, with the calendar used to choose an exchange. Using V2 showed that one task (pick an exchange, send a request, see it arrive) took four separate screens. Melissa wanted the schedule and pending changes visible "without digging through menus" (E-07), and Ruth wanted exchanges, recent changes and related messages "visible together" (E-76). The panels stay separate and labelled because Melissa also asked for the areas to be "clearly separated" (E-77).
 - A4, A4-CR-4 (Ruth, family mediator): added User Story 6, FR-015, SC-008 to SC-012 (acceptance
   criteria AC-1 to AC-5), the A4 acceptance examples, assumptions A-16 and A-17, open question
-  Q-5 and four edge cases. SC-006 now names FR-015's tests with A4-CR-4, because FR-015 has no
+  Q-7 and four edge cases. (The question was drafted as Q-5, but `docs/goal-model.md` already
+  uses Q-5 and Q-6 for deferred slices, so it is Q-7 in both documents.) SC-006 now names FR-015's tests with A4-CR-4, because FR-015 has no
   REQ ID, and lets the two manual criteria (SC-010, SC-011) be checked by their recorded
   procedure. SC-007 now also applies at twice the default text size. No existing requirement,
   constraint or decision was removed or weakened. Process note: the implementation was
   committed (158a373) before this spec revision, out of the living-spec order; this revision
-  brings the spec up to date, and the plan and tasks follow after review.
+  brings the spec up to date, and the plan and tasks follow after review. Because FR-015 is
+  the first requirement not in `docs/initial-spec.md`, the constitution was amended to v1.1.0
+  so that an approved, documented change request may extend the original requirements;
+  `docs/initial-spec.md` itself is unchanged. A-16, A-17 and Q-7 are also recorded in
+  `docs/goal-model.md` section 9.
 
 ## Out of Scope
 
@@ -853,10 +858,11 @@ aid, not part of the product, and is not covered.
   the court plan. On an exchange day this names the parent whose time ends that evening: the
   Friday pickup day is Melissa's and the Sunday drop-off day is Jason's. This is how the V2
   calendar already coloured days, and it gives the values SC-008 expects. It is a working
-  assumption; no stakeholder has confirmed it (FR-015, A4-CR-4).
+  assumption; no stakeholder has confirmed it (FR-015, A4-CR-4, `docs/goal-model.md` §9.2).
 - **A-17**: "text size" means the default font size the parent sets in their browser (for
   example Chrome Settings > Appearance > Font size), which is what SC-009 measures. Browser page
-  zoom is a different setting and is not what SC-009 measures (FR-015).
+  zoom is a different setting and is not what SC-009 measures (FR-015, `docs/goal-model.md`
+  §9.2).
 - **Decisions carried forward, not re-opened by this spec** (`docs/goal-model.md` §5.3):
   - **X-1**: short notice is allowed and labelled, and still needs both parents to agree
     (FR-004, FR-005).
@@ -874,7 +880,7 @@ aid, not part of the product, and is not covered.
   Q-4 (what is a "formal decision" that could override the schedule, and who records it?). All
   four are marked `[NEEDS CLARIFICATION]` above against the requirement they affect and are
   deliberately left unresolved pending stakeholder input.
-- **Open question raised by A4-CR-4** (not yet in `docs/goal-model.md` §6): Q-5 (when an agreed
+- **Open question raised by A4-CR-4** (`docs/goal-model.md` §9.3): Q-7 (when an agreed
   change moves an exchange to a different day, does the calendar show whose time it is from the
   agreed time or from the court plan?). It is marked `[NEEDS CLARIFICATION]` in the edge cases
   and left unresolved; A-16 covers only changes that stay on the same day, like SC-008's.
