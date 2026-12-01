@@ -6,6 +6,8 @@
 
 **Status**: Draft
 
+**Revised**: 2026-11-30, Assignment 4 living spec: change request A4-CR-4 (see Revision history)
+
 **Input**: User description: "Create the feature spec from docs/initial-spec.md, our hand-written requirements, and use docs/goal-model.md for goals, decisions (X-1 to X-7, O-1 to O-8) and assumptions (A-1 to A-8). Number the functional requirements FR-001 to FR-014 so FR-0nn matches REQ-nn, and put \"(REQ-nn)\" after each. Keep every Gherkin scenario and its example values exactly, including the threshold rows. Mark A-3, A-4 and questions Q-1 to Q-4 as [NEEDS CLARIFICATION] or documented assumptions. Don't resolve them. Keep the out-of-scope list and decisions X-1 to X-5. What and why only, no technology. Plain, concise wording."
 
 ## Clarifications
@@ -190,6 +192,49 @@ note can be added and is visible with the request.
 
 ---
 
+### User Story 6 - Read the schedule and a request's progress without colour, pictures or small text (Priority: P2)
+
+Either parent can tell whose time each day is, which days hold an exchange, a proposed change or
+an agreed change, and how far each request got, whether they use a screen reader, cannot tell
+colours apart, or set their phone's text to up to twice the normal size.
+
+Source: change request A4-CR-4 from Ruth, the family mediator: "Some parents I work with read
+their phones with very large text or have the screen read aloud to them. In this app, whose
+weekend it is and how far a message got seem to come across mostly through colours and little
+pictures."
+
+**Why this priority**: a parent who cannot follow the calendar or the delivery steps cannot check
+the record, and a record that only one parent can read is not neutral evidence in mediation
+(SP-8 "The record is neutral and the same for both parents", FR-012). It changes how Stories 1 to 4 are presented, not what they do, so it
+depends on them and ranks with the other trust stories.
+
+**Independent Test**: can be tested with the demo data after "Reset demo data" (server time
+Mon 16 Nov 2026 09:00, November 2026 shown) by reading each calendar day's accessible name,
+measuring text at a 16 px and a 32 px browser text size, viewing the screen in greyscale and as
+seen with deuteranopia, and completing a response with VoiceOver, without creating any new kind
+of request or record entry.
+
+**Acceptance Scenarios** (full measures in SC-008 to SC-012):
+
+1. **Given** an agreed change moving the Fri 20 Nov exchange to 17:00 and a pending request
+   proposing 19:00 for the Sun 22 Nov exchange, **When** a parent moves a screen reader through
+   the November 2026 calendar, **Then** every day is announced with its weekday and date, whose
+   time it is, and each marker that applies: exchange, change proposed, agreed change, today.
+2. **Given** the browser text size is set to 32 px, twice the 16 px default, **When** the parent
+   views the calendar, a request card, History and the next exchange on a 375 px wide screen,
+   **Then** their text is at least 1.75 times its size at the default and the page does not
+   scroll sideways.
+3. **Given** the screen is shown in greyscale or as seen with deuteranopia, **When** a parent
+   looks at it, **Then** they can still tell whose time Sat 21 Nov is, which day has a proposed
+   change, which day has an agreed change, and whether a request was delivered and read.
+4. **Given** a parent uses VoiceOver on macOS without looking at the screen, **When** a request
+   is waiting for them, **Then** they can find whose time Fri 20 to Sun 22 Nov is, reach the
+   request, tell whether it was delivered, and accept it with Accept and Confirm.
+5. **Given** an automated WCAG 2.1 A and AA audit of the first screen, **Then** it finds no
+   serious or critical violations.
+
+---
+
 ### Edge Cases
 
 - A request for an event that has already started (User Story 1, scenario 3).
@@ -203,6 +248,13 @@ note can be added and is visible with the request.
 - The other parent going offline partway through responding.
 - A phone clock running ahead of or behind the server's clock (User Story 3, scenario 2).
 - A request that lapses while its sender is offline and cannot see the outcome yet.
+- An exchange day, where one parent's time ends and the other's begins: the calendar names one
+  parent for the whole day (A-16), so Fri 20 Nov is Melissa's time and Sun 22 Nov is Jason's.
+- An agreed change that moves an exchange to a different day: which parent the days in between
+  belong to is not yet defined [NEEDS CLARIFICATION: Q-5] (User Story 6).
+- Text larger than twice the default: FR-015 is only measured up to twice the default.
+- Enlarged text on a laptop: the panels may stack and the page may scroll vertically, as it
+  already does on a phone; it is still one screen with no navigation (FR-002, FR-015).
 
 ## Requirements *(mandatory)*
 
@@ -328,6 +380,29 @@ note can be added and is visible with the request.
   and who would record it, has not been defined; X-5 settles that an emergency claim alone never
   changes the calendar, but the override mechanism itself is explicitly out of V1's decided
   scope.] (REQ-14)
+- **FR-015**: THE SYSTEM SHALL let a parent who uses a screen reader, cannot tell colours apart,
+  or sets a text size of up to twice the default, read whose time each calendar day is, which
+  days hold an exchange, a proposed change or an agreed change, and how far each request got,
+  without relying on colour or pictures, meeting WCAG 2.1 Level AA success criteria 1.1.1,
+  1.3.1, 1.4.1, 1.4.3, 1.4.4 and 4.1.2 for the calendar, the request cards and History. In
+  particular:
+  - Every piece of information the calendar shows through colour, a picture or a dot (whose
+    time each day is, an exchange, a proposed change, an agreed change, today) MUST also be
+    given as text, both on screen and in the name a screen reader announces for that day.
+  - How far a request got (its status and the FR-009 written, received, delivered and read
+    times) MUST be shown as text on the request card, not only by colour or a picture.
+  - The app's text MUST grow with the text size the parent sets in their browser, up to twice
+    the default, with no horizontal scrolling at 375 px width. At the default text size, text
+    sizes and the layout MUST stay as they were in V2.
+  - Text MUST meet the WCAG 2.1 AA contrast ratio.
+  - Text is added beside the existing colours, avatars and markers, never instead of them, and
+    nothing is removed. Melissa's and Jason's colours MUST stay distinct and equally prominent,
+    and the added words MUST be the same for both parents and avoid FR-012's closed word list.
+  - This MUST NOT change FR-001 (the court-plan entry stays next to any change), FR-006
+    (accept or decline in two actions from the first screen, at both text sizes), FR-009 or
+    FR-011 (the request, its delivery and the response are recorded and shown as before).
+    Choosing an exchange day on the calendar still opens that exchange in one action (FR-002).
+  (A4-CR-4)
 
 ### Key Entities
 
@@ -370,9 +445,105 @@ note can be added and is visible with the request.
   of the closed word list in FR-012 and zero counts, scores, or rankings of a parent's behaviour; the same
   situation produces identical wording for both parents.
 - **SC-006**: Every acceptance scenario listed in this specification has one corresponding
-  automated test, named with the REQ ID it checks.
-- **SC-007**: Every in-scope screen is usable at a 375px viewport width: the page is no wider
-  than the viewport (no horizontal scrollbar) and every label and button is fully visible.
+  automated test, named with the REQ ID it checks. Scenarios for FR-015 have no REQ ID and are
+  named with A4-CR-4 instead. SC-010 and SC-011 are manual by design (a person reading the
+  screen, a person using VoiceOver), so they are checked by their recorded manual procedure,
+  not by an automated test.
+- **SC-007**: Every in-scope screen is usable at a 375px viewport width, at the default text
+  size and at twice the default (SC-009): the page is no wider than the viewport (no horizontal
+  scrollbar) and every label and button is fully visible.
+
+### A4-CR-4 acceptance criteria (FR-015)
+
+The checks named below are kept by the group outside the code under test. Test data in every
+criterion: the built-in demo data after "Reset demo data", server time Mon 16 Nov 2026 09:00,
+November 2026 shown.
+
+- **SC-008 (AC-1)**: WHEN a parent moves a screen reader through the November 2026 calendar,
+  THE SYSTEM SHALL announce, for every day, its date with the weekday, whose time it is, and
+  each marker that applies: exchange, change proposed, agreed change, today.
+  - *What is measured*: the name that assistive technology receives for each of the 30 days of
+    November 2026 in the Schedule calendar, as either parent, on a phone (375×812 px) and a
+    laptop (1440×900 px), with one agreed change to the Fri 20 Nov exchange (moved to 17:00) and
+    one pending request for the Sun 22 Nov exchange (proposed 19:00), network online.
+  - *How*: automated. The group's check `docs/a4/checks/ac1-calendar-names.test.tsx` renders the
+    app with that data and reads the accessible name of every element. A day passes when some
+    element's name holds its weekday and date (for example "Sat 21 Nov"), the correct parent
+    ("Jason's time" on 21 and 22 Nov, "Melissa's time" on the other days), "exchange" on 20 and
+    22 Nov, "agreed" on 20 Nov, "proposed" on 22 Nov, and "today" on 16 Nov. The check prints
+    the number of passing days.
+  - *Target*: 30 of 30 days. *Minimum acceptable*: 30 of 30 days.
+  - *Boundary*: usability for sighted parents does not get worse; the calendar keeps its colours
+    and layout, and choosing an exchange day still opens that exchange next to the calendar in
+    one click. Functional: FR-001 (the court-plan entry stays next to any change) and FR-012
+    (the same words for both parents, and none of the banned words late, unreliable, failed,
+    ignored, refused, missed, no-show).
+- **SC-009 (AC-2)**: WHEN a parent sets the text size of the browser to 32 px, twice the 16 px
+  default, THE SYSTEM SHALL render the text of the calendar, the request cards, History and the
+  next exchange at least 1.75 times its size at the default, with no horizontal scrolling at
+  375 px width.
+  - *What is measured*: the computed font size of four texts (the calendar day "21", the card
+    text holding the request reason, the first History entry, the "Next exchange:" line) at a
+    16 px and a 32 px default text size, as Melissa with one pending request from Jason, at
+    375×812 px, network online.
+  - *How*: automated. The group's script `docs/a4/checks/browser-checks.mjs` sets Chrome's
+    default font size through the DevTools Protocol (`Page.setFontSizes`), measures the four
+    texts at both sizes, reports the smallest of the four ratios, and reports whether the page
+    scrolls sideways. A manual repeat: Chrome Settings > Appearance > Font size, then look at
+    the same four texts.
+  - *Target*: every ratio 2.0. *Minimum acceptable*: every ratio at least 1.75, and no
+    horizontal scrolling at 375 px.
+  - *Boundary*: usability on a phone does not get worse; at the default text size on a 375×812
+    phone, the Accept button on a waiting request starts no lower than in V2 (838 px from the
+    top), and on a 1440×900 or 1366×768 laptop the page itself still does not scroll. At the
+    default 16 px, text sizes and the layout stay as they are. Functional: FR-006 (accept or
+    decline in two actions from the first screen) still holds at both text sizes.
+- **SC-010 (AC-3)**: WHEN the screen is shown without colour, in greyscale or as seen with
+  deuteranopia, THE SYSTEM SHALL still let a parent answer five fixed questions about the
+  schedule and a request.
+  - *What is measured*: whether a teammate who did not build the branch answers five questions
+    from the screen alone: (1) whose time is Sat 21 Nov, (2) which day has a proposed change,
+    (3) which day has an agreed change, (4) has Jason's request been delivered, (5) has it been
+    read. Data: the SC-008 data, plus Melissa having opened the details of Jason's pending
+    request. Seen as Jason on a 1440×900 laptop and a 375×812 phone, network online.
+  - *How*: manual. Run `docs/a4/checks/browser-checks.mjs`, which saves greyscale and
+    deuteranopia screenshots of both sizes to `docs/a4/checks/out-<label>/`, or apply the same
+    filter in DevTools. The teammate answers from the screenshots and the page without hovering
+    for tooltips, and the tester records each answer as right or wrong.
+  - *Target*: 5 of 5 questions right in both filters. *Minimum acceptable*: 5 of 5 questions
+    right in both filters.
+  - *Boundary*: the screen stays as easy to scan for parents with full colour vision; text is
+    added beside the colours, not instead of them, and nothing is removed. Functional: FR-001
+    (the original court-plan entry stays visible next to an agreed change) and FR-009 (the
+    delivery and read times stay on the request card).
+- **SC-011 (AC-4)**: WHEN a parent uses VoiceOver on macOS without looking at the screen, THE
+  SYSTEM SHALL let them find whose weekend 20 to 22 Nov is, open Melissa's waiting request,
+  tell whether it was delivered, and accept it.
+  - *What is measured*: whether a teammate completes four tasks with VoiceOver only, as Jason,
+    with a pending request from Melissa for the Fri 20 Nov exchange, in Safari on a laptop at
+    1440×900 px, network online: (1) say whose time Fri 20, Sat 21 and Sun 22 Nov are;
+    (2) reach Melissa's request; (3) say whether it was delivered; (4) accept it with Accept and
+    Confirm.
+  - *How*: manual and timed. The teammate turns VoiceOver on (Cmd+F5), looks away from the
+    screen, and uses only VoiceOver keys. The tester reads out the four tasks, times them, and
+    records each as done or not done, with the words VoiceOver spoke.
+  - *Target*: 4 of 4 tasks within 3 minutes. *Minimum acceptable*: 4 of 4 tasks, with no time
+    limit.
+  - *Boundary*: usability for sighted parents does not get worse; accepting still takes two
+    actions from the first screen. Functional: FR-006 (two actions), FR-009 and FR-011 (the
+    request, its delivery and the acceptance are recorded and shown exactly as before).
+- **SC-012 (AC-5)**: WHEN an automated WCAG audit runs on the first screen, THE SYSTEM SHALL
+  show no serious or critical accessibility violations.
+  - *What is measured*: axe-core 4 violations with impact "serious" or "critical", rule sets
+    wcag2a, wcag2aa, wcag21a and wcag21aa, on the first screen as Melissa with one pending
+    request from Jason, at 1440×900 px and 375×812 px, network online.
+  - *How*: automated. `docs/a4/checks/browser-checks.mjs` injects axe-core into the page, runs it
+    at both sizes, and prints the count of serious and critical violation nodes with the rule
+    names.
+  - *Target*: 0 at both sizes. *Minimum acceptable*: 0 at both sizes.
+  - *Boundary*: the record stays neutral; Melissa's and Jason's colours stay distinct and
+    equally prominent, so neither parent is shown as more important. Functional: FR-012
+    (identical labels for both parents), and all existing automated tests still pass.
 
 ## Acceptance Examples (exact values)
 
@@ -569,6 +740,55 @@ Scenario: Choosing an exchange from the calendar (F-15)
   And the Requests and History panels stay visible
 ```
 
+### A4 acceptance examples (A4-CR-4, FR-015)
+
+Data for all of these: the demo data after "Reset demo data", server time Mon 16 Nov 2026 09:00,
+November 2026 shown. Full measures, targets and boundaries are in SC-008 to SC-012.
+
+```gherkin
+Scenario Outline: Every calendar day is announced in words (AC-1)
+  Given the Fri 20 Nov exchange has an agreed change to 17:00
+  And the Sun 22 Nov exchange has a pending request proposing 19:00
+  When either parent moves a screen reader to <day> in the November 2026 calendar
+  Then the name announced for that day holds "<day>" and "<whose>"
+  And it holds each of <markers>
+  Examples:
+    | day        | whose          | markers                        |
+    | Mon 16 Nov | Melissa's time | "today"                        |
+    | Tue 17 Nov | Melissa's time | no marker                      |
+    | Fri 20 Nov | Melissa's time | "exchange", "agreed"           |
+    | Sat 21 Nov | Jason's time   | no marker                      |
+    | Sun 22 Nov | Jason's time   | "exchange", "proposed"         |
+
+Scenario: Text grows with the browser text size (AC-2)
+  Given Melissa has one pending request from Jason on a 375 px wide screen
+  When the browser text size changes from 16 px to 32 px
+  Then the calendar day "21", the request reason, the first History entry and the "Next exchange:" line are each at least 1.75 times larger
+  And the page does not scroll sideways
+  And Melissa can still accept the request with "Accept" and then "Confirm"
+
+Scenario: The schedule and a request read the same without colour (AC-3)
+  Given the AC-1 data, and Melissa has opened the details of Jason's pending request
+  And Jason views the screen in greyscale, or as seen with deuteranopia
+  Then the screen alone shows that Sat 21 Nov is Jason's time
+  And that Sun 22 Nov has a proposed change
+  And that Fri 20 Nov has an agreed change
+  And that Jason's request was delivered and was read
+
+Scenario: Accepting a request with VoiceOver only (AC-4)
+  Given Melissa has a pending request for the Fri 20 Nov exchange
+  And Jason uses VoiceOver in Safari without looking at the screen
+  Then he can hear whose time Fri 20, Sat 21 and Sun 22 Nov are
+  And he can reach Melissa's request and hear whether it was delivered
+  When he chooses "Accept" and then "Confirm"
+  Then the request status is "Agreed"
+
+Scenario: No serious accessibility violations on the first screen (AC-5)
+  Given Melissa has one pending request from Jason
+  When an axe-core audit with rule sets wcag2a, wcag2aa, wcag21a and wcag21aa runs at 1440x900 and 375x812
+  Then it reports 0 serious or critical violations at both sizes
+```
+
 ## Revision history
 
 - V2, F-1: FR-010 now requires the written time on an unsent item.
@@ -580,6 +800,14 @@ Scenario: Choosing an exchange from the calendar (F-15)
 - V2, F-7 to F-10: FR-002, FR-003, FR-006 and FR-013 clarify the low-risk usability behaviour found in V1.
 - V2 verification, F-11 to F-14: no spec change. Using V2 in a browser found four implementation defects against FR-002, FR-003 and FR-009 to FR-012 as already written (delivery on reconnect, separate delivered and read lines, the confirmation shown to the wrong parent, raw labels in History). They were fixed in code under tasks T083 to T086.
 - V2 verification, F-15: FR-002 and FR-003 now put the Schedule, Requests and History areas on one screen as separate panels, with the calendar used to choose an exchange. Using V2 showed that one task (pick an exchange, send a request, see it arrive) took four separate screens. Melissa wanted the schedule and pending changes visible "without digging through menus" (E-07), and Ruth wanted exchanges, recent changes and related messages "visible together" (E-76). The panels stay separate and labelled because Melissa also asked for the areas to be "clearly separated" (E-77).
+- A4, A4-CR-4 (Ruth, family mediator): added User Story 6, FR-015, SC-008 to SC-012 (acceptance
+  criteria AC-1 to AC-5), the A4 acceptance examples, assumptions A-16 and A-17, open question
+  Q-5 and four edge cases. SC-006 now names FR-015's tests with A4-CR-4, because FR-015 has no
+  REQ ID, and lets the two manual criteria (SC-010, SC-011) be checked by their recorded
+  procedure. SC-007 now also applies at twice the default text size. No existing requirement,
+  constraint or decision was removed or weakened. Process note: the implementation was
+  committed (158a373) before this spec revision, out of the living-spec order; this revision
+  brings the spec up to date, and the plan and tasks follow after review.
 
 ## Out of Scope
 
@@ -588,6 +816,10 @@ D to J): recording actual exchanges (completed/refused/missed pickups), expenses
 disputes, exports and mediator/reviewer access, school and doctor notices, tone warnings, the
 child's own view, phone calls, general chat not tied to a request, real sign-in, and push
 notifications. Each stays in the goal model for a later sprint; none of it is built here.
+
+For FR-015 (A4-CR-4): text larger than twice the default, and WCAG 2.1 success criteria other
+than the six FR-015 names, are not claimed by this spec. The Demo controls drawer is a testing
+aid, not part of the product, and is not covered.
 
 ## Assumptions
 
@@ -617,6 +849,14 @@ notifications. Each stays in the goal model for a later sprint; none of it is bu
   "Not sent yet" and its unverified written time (F-1, F-2, FR-005, FR-010).
 - **A-15**: a failed delivery can be retried by the sender. Retry adds new delivery evidence and
   never removes the failure event (F-5, FR-009, FR-011).
+- **A-16**: on the calendar, a day belongs to the parent whose time it is at 12:00 that day under
+  the court plan. On an exchange day this names the parent whose time ends that evening: the
+  Friday pickup day is Melissa's and the Sunday drop-off day is Jason's. This is how the V2
+  calendar already coloured days, and it gives the values SC-008 expects. It is a working
+  assumption; no stakeholder has confirmed it (FR-015, A4-CR-4).
+- **A-17**: "text size" means the default font size the parent sets in their browser (for
+  example Chrome Settings > Appearance > Font size), which is what SC-009 measures. Browser page
+  zoom is a different setting and is not what SC-009 measures (FR-015).
 - **Decisions carried forward, not re-opened by this spec** (`docs/goal-model.md` §5.3):
   - **X-1**: short notice is allowed and labelled, and still needs both parents to agree
     (FR-004, FR-005).
@@ -634,3 +874,7 @@ notifications. Each stays in the goal model for a later sprint; none of it is bu
   Q-4 (what is a "formal decision" that could override the schedule, and who records it?). All
   four are marked `[NEEDS CLARIFICATION]` above against the requirement they affect and are
   deliberately left unresolved pending stakeholder input.
+- **Open question raised by A4-CR-4** (not yet in `docs/goal-model.md` §6): Q-5 (when an agreed
+  change moves an exchange to a different day, does the calendar show whose time it is from the
+  agreed time or from the court plan?). It is marked `[NEEDS CLARIFICATION]` in the edge cases
+  and left unresolved; A-16 covers only changes that stay on the same day, like SC-008's.

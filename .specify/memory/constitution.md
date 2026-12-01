@@ -1,5 +1,25 @@
 <!--
-Sync Impact Report
+Sync Impact Report (amendment, 2026-12-01)
+Version change: 1.0.0 → 1.1.0 (MINOR: Principle I is materially expanded)
+Rationale: Assignment 4 runs the spec in living (maintenance) mode. Change request A4-CR-4 from
+Ruth adds a requirement (FR-015) that is not in docs/initial-spec.md, which v1.0.0 Principle I
+put out of scope and v1.0.0 Principle II could not trace (no REQ ID). The human reviewer chose
+a minimal amendment: a formally documented change request may extend the original
+requirements. docs/initial-spec.md, REQ-01 to REQ-14 and NFR-01 to NFR-03 are unchanged.
+Modified principles:
+  - I. Spec-Bounded Scope: adds approved, documented change requests to the scope.
+  - II. Traceability: a requirement added by a change request is traced by its CR ID.
+Modified sections:
+  - Scope Boundary: in-scope list names approved change requests (currently A4-CR-4 / FR-015).
+  - Development Workflow: how a change request enters the spec, and how its automated and
+    manual acceptance criteria count as done.
+Added sections: none. Removed sections: none.
+Deferred / TODO placeholders: none.
+Templates/commands reviewed for alignment: not modified; the Spec Kit templates read this file
+at runtime. Dependent artifacts updated in the same change set: spec.md (FR-015, SC-006),
+docs/goal-model.md (section 9).
+
+Previous report (ratification, 2026-11-16)
 Version change: (none) → 1.0.0
 Rationale: Initial ratification. The template placeholders were still unfilled, so this is treated
 as the first substantive version, not an amendment.
@@ -25,17 +45,25 @@ need edits for this change.
 ### I. Spec-Bounded Scope
 
 The team builds only what `docs/initial-spec.md` asks for: REQ-01 through REQ-14 and NFR-01
-through NFR-03. Anything not named there (a feature, a screen, a shortcut that "seems
-natural") is out of scope for this sprint, no matter how small.
+through NFR-03, plus any requirement added by an approved change request (see below). Anything
+not named in either (a feature, a screen, a shortcut that "seems natural") is out of scope for
+this sprint, no matter how small.
+
+A change request extends the original requirements only when `spec.md` records its ID (for
+example A4-CR-4), the stakeholder who raised it, its requirement and its acceptance criteria,
+and that spec revision has passed human review at a phase gate. A change request adds to
+`docs/initial-spec.md`; it never edits it or weakens a requirement already there.
 
 Why: the spec is the result of merging goal models and resolving conflicts between parents'
 needs; building past it reintroduces the ambiguity that process was meant to remove.
 
 ### II. Traceability
 
-Every functional requirement keeps its REQ ID from `docs/initial-spec.md`. Every task, every
-automated test, and every function that implements requirement behavior names the REQ ID it
-serves (in its title, a comment, or its file name).
+Every functional requirement keeps its REQ ID from `docs/initial-spec.md`. A requirement added
+by an approved change request has no REQ ID and is traced by its change-request ID instead
+(for example FR-015, A4-CR-4). Every task, every automated test, and every function that
+implements requirement behavior names the REQ ID or change-request ID it serves (in its title,
+a comment, or its file name).
 
 Why: a reviewer, Ruth the mediator, or a parent disputing an outcome must be able to
 point at any REQ and find the task that built it, the test that checks it, and the code that
@@ -101,7 +129,8 @@ Why: several requirements say outright that a decision is still open (e.g. X-3, 
 ## Scope Boundary
 
 - In scope: exactly REQ-01 through REQ-14 and NFR-01 through NFR-03 as written in
-  `docs/initial-spec.md`.
+  `docs/initial-spec.md`, plus requirements added by approved change requests recorded in
+  `spec.md` (currently A4-CR-4, FR-015).
 - Out of scope, per `docs/initial-spec.md` §7: recording actual exchanges, expenses, exports
   and reviewer access, school/doctor notices, tone warnings, the child's view, phone calls,
   general chat not tied to a request, real sign-in, and push notifications.
@@ -117,6 +146,11 @@ Why: several requirements say outright that a decision is still open (e.g. X-3, 
   a scenario without a passing, REQ-ID-named test is not done (Principle VI, NFR-03).
 - A requirement marked `[NEEDS CLARIFICATION]` blocks only the parts of planning or tasks that
   depend on it, not the whole phase.
+- A change request enters through `spec.md` first (its ID, source, requirement and acceptance
+  criteria, plus a revision-history entry), then the plan, then tasks, then code. An automated
+  acceptance criterion is done when its test, named with the change-request ID, passes. A
+  criterion the change request defines as manual is done only when its recorded manual
+  evaluation meets the criterion's minimum; it is never marked done in advance.
 
 ## Governance
 
@@ -132,4 +166,4 @@ Compliance review: before a phase is marked complete, check its new or changed a
 against these principles, especially Traceability (II) and the append-only / neutral-wording
 pair (III, V), since those are the hardest to retrofit once violated.
 
-**Version**: 1.0.0 | **Ratified**: 2026-11-16 | **Last Amended**: 2026-11-16
+**Version**: 1.1.0 | **Ratified**: 2026-11-16 | **Last Amended**: 2026-12-01
