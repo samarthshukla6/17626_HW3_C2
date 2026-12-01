@@ -145,3 +145,38 @@ We class F-15 as a requirements issue rather than a defect, because V2 did what 
 | 10. Record actions | Passed. Edit, withdraw, follow-up, emergency claim and dispute note all appear with times. |
 | 11. Reload persistence | Passed, including an unsent offline request. |
 | 12. Role reversal and equal treatment | Passed. Melissa's request and Jason's response work the same way, and no banned word appeared on any screen. |
+
+## A4 change request A4-CR-4 (FR-015)
+
+Ruth, the family mediator, asked that whose weekend it is and how far a message got not come across only through colours and little pictures, for parents who use very large text or a screen reader. Her reason: a record that only one parent can read is not neutral evidence in mediation. It became FR-015, with acceptance criteria AC-1 to AC-5 recorded as SC-008 to SC-012 in `spec.md`.
+
+Order of work: the code was committed first (158a373); the constitution amendment (0c7e1c9), spec and goal model (468b857), plan and tasks came afterwards. The REQ-01 to REQ-14 rows above are unchanged.
+
+### Matrix
+
+| Requirement | Source | Goal model reference | Spec ID | Code / implementation | Automated evidence (developer's) | Status |
+|---|---|---|---|---|---|---|
+| FR-015 Readable without colour, pictures or small text (A4-CR-4) | Change request A4-CR-4 (Ruth) | SP-8, supports SP-2 and SP-6; A-16, A-17; Q-7 open (`docs/goal-model.md` §9) | FR-015; User Story 6; SC-008 to SC-012; SC-006 and SC-007 amended | `frontend/src/app/CustodyCalendar.tsx`; `frontend/src/app/RequestCard.tsx`; `frontend/src/app/Requests.tsx`; `frontend/src/app/App.tsx`; `frontend/src/domain/record.ts` (`pendingRequest`); `frontend/src/copy/strings.ts`; `frontend/src/index.css` | `frontend/tests/app/a4-cr4-accessibility.test.tsx` (9 tests); all 110 tests pass | Implemented. Independent evaluation pending (T097 to T101). Not yet accepted. |
+
+### Acceptance criteria status
+
+"Developer pre-check" is what the developer saw with their own tools: the in-repo tests and a scratch script using Chrome 158 through puppeteer-core 24.43.1 with axe-core 4.14.1. It is not the group's check and does not count as a result. The "Official result" column is filled in only from the group's checks and the manual sessions.
+
+| AC | Spec | Kind | Developer pre-check (not a result) | Official result | Status |
+|---|---|---|---|---|---|
+| AC-1 | SC-008 | Automated, group's `ac1-calendar-names.test.tsx` | In-repo test: 30 of 30 days hold weekday and date, the right parent and the right markers, as both parents (jsdom, no viewport). In Chrome's accessibility tree at 1440×900 as Jason, the Sun 22 Nov cell was named "Sun 22 Nov, Jason's time, exchange (court plan 18:00), change proposed for 19:00 Open Sun 22 Nov". | Not run | Pending |
+| AC-2 | SC-009 | Automated, group's `browser-checks.mjs` | Scratch script at 375×812, Melissa with one pending request from Jason: calendar day "21" 12 → 24 px, request reason 15 → 30 px, first History entry 15 → 30 px, "Next exchange:" 17 → 34 px (every ratio 2.0); no sideways scroll at 32 px. At 16 px the sizes equal V2's. No page scroll at 1440×900 or 1366×768 at 16 px. Accept button top at 16 px: 860 px, the same as V2 under the same self-seeded data. This does not match the 838 px V2 figure in AC-2, so the data differ and the boundary is not shown to be met. | Not run | Pending. The 838 px boundary is unconfirmed. |
+| AC-3 | SC-010 | Manual, teammate who did not build the branch | Not evaluated. The developer is not an eligible evaluator. | Not run | Pending |
+| AC-4 | SC-011 | Manual, timed, VoiceOver in Safari | Not evaluated. VoiceOver was not run by the developer. The flow is covered only by the in-repo focus tests. | Not run | Pending |
+| AC-5 | SC-012 | Automated, group's `browser-checks.mjs` | Scratch script, axe-core 4.14.1, tags wcag2a, wcag2aa, wcag21a, wcag21aa: 0 serious or critical at 1440×900 and 375×812. The same script on V2 found `color-contrast` (serious) on the Online chip. | Not run | Pending |
+
+### Boundaries already checked by the developer
+
+- All 101 V2 automated tests still pass unchanged, including FR-006's two-action respond flow and the exchange buttons named "Open Fri 20 Nov" (FR-002, FR-006).
+- The new strings pass FR-012's closed word list and are the same for both parents (in-repo test).
+- The court-plan entry still shows next to an agreed change (FR-001); request, delivery and read events and their display are unchanged (FR-009, FR-011).
+
+### Open items
+
+- Q-7 and A-16: whose time the days are when an agreed change moves an exchange to another day. Waiting on Melissa, Jason and Ruth (T103).
+- The 838 px Accept boundary in AC-2 has to be measured with the group's data (T098).

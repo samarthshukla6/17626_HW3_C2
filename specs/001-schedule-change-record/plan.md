@@ -169,3 +169,97 @@ After V2 was deployed, review showed that four separate areas made a parent hunt
 ### Consistency analysis
 
 The V2 spec, plan, data model, contracts and Phase 10 tasks cover every changed requirement and finding. No Constitution conflict, uncovered V2 requirement, or unowned task remains. The Spec Kit prerequisite check passes when `SPECIFY_FEATURE_DIRECTORY` points to this feature. This older checkout has no `.specify/feature.json`, so the explicit directory is required. No HIGH or CRITICAL inconsistency remains.
+
+## A4 revision plan: A4-CR-4 (FR-015)
+
+**Input**: spec.md revision 468b857 (User Story 6, FR-015, SC-008 to SC-012, A-16, A-17, Q-7) and
+constitution v1.1.0 (0c7e1c9).
+
+**Order of work, stated honestly**: the code for this change was committed first (158a373), then
+the spec, this plan and the tasks were brought up to date. The plan below describes the design
+that is in that commit, plus the evaluation that has not happened yet.
+
+### Scope
+
+FR-015 changes how the schedule and a request's progress are presented, not what happens. No
+domain rule changes: status, notice, overdue, delivery and read are derived exactly as before,
+and the event log is untouched (FR-005, FR-009, FR-011). The only domain-layer change is a read
+field, `ScheduleRow.pendingRequest` in `record.ts`, so the calendar can say what time was
+proposed. Every new piece of text lives in `copy/strings.ts`, so the FR-012 word-list tests
+cover it.
+
+### Calendar (SC-008, SC-010)
+
+- The month is exposed as a table (`role="table"`, `row`, `columnheader`, `cell`) over the
+  existing CSS grid. Each week is its own 7-column grid, so the layout matches V2. A native
+  `<table>` was not used because the fixed desktop layout needs the grid, and `display:
+  contents` on table rows drops their semantics in some Safari versions (risk for SC-011).
+- Each day cell contains a visually hidden description, which becomes the cell's accessible
+  name: date with weekday, "today", whose time it is (A-16), "exchange (court plan HH:MM)",
+  "agreed change to HH:MM", "change proposed for HH:MM".
+- Exchange-day buttons keep their V2 names ("Open Fri 20 Nov") and `aria-pressed`, and point
+  at the description with `aria-describedby`. The visible number and parent initial sit on an
+  `aria-hidden` layer above the button, so the button's visible text never conflicts with its
+  name (axe rule `label-content-name-mismatch`). Choosing the day still opens the exchange in
+  one click (FR-002).
+- On screen: each day shows the parent's initial (M or J) beside the date; the legend explains
+  M, J and the today ring; days with a marker are listed as text under the legend. Weekday
+  headers become "Mo Tu We …" so a Monday "M" can't be read as Melissa. Colours, avatars and
+  dots are kept.
+- Whose time a day is uses the court-plan time at 12:00 (A-16), as V2 did. Q-7 (an agreed
+  change that moves an exchange to another day) is open and is not designed for here.
+
+### Text size (SC-009)
+
+- Font sizes move from `px` to `rem`. The root stays at 100% of the browser default and body
+  text is `0.9375rem`, so at the 16 px default every size is identical to V2.
+- Breakpoints move from `px` to `em` (1024 px = 64em). At 16 px the layout is identical; with
+  larger text the panels stack and the page scrolls vertically instead of clipping text
+  inside fixed-height panels. Still one screen with no navigation (FR-002).
+- Grid columns use `minmax(0, 1fr)`, and chips and shortcut buttons may wrap, so nothing runs
+  past 375 px at 32 px text.
+
+### Contrast (SC-012, WCAG 1.4.3)
+
+Darker text tokens for faint, green, red and amber text, at 4.5:1 or more on their
+backgrounds. Plain calendar days are made quieter with a paler background, not opacity on the
+text. Melissa's and Jason's colours are unchanged and equally prominent.
+
+### Request cards and screen-reader flow (SC-011)
+
+- Each card is an `article` named by a heading (`h4`) holding the request summary.
+- Focus moves to Confirm after Accept, to Reason after Decline, back to the opening button on
+  Cancel, and to the details list after "Open details". Accepting is still two actions (FR-006).
+- A polite live region in the Requests panel announces "You accepted Melissa's request.
+  Status: Agreed" (or declined).
+- Upcoming-exchange shortcut buttons get an accessible name that says whose time begins (the
+  avatar was the only cue).
+
+### Verification
+
+- In-repo automated tests (`frontend/tests/app/a4-cr4-accessibility.test.tsx`, named A4-CR-4):
+  all 30 day names for both parents, the on-screen marked-day list and initials, one-click
+  exchange days, focus movement, the response announcement, and the FR-012 word list for the
+  new strings. These are the developer's tests, not the group's.
+- The group's independent checks (`docs/a4/checks/`, kept outside the code under test and not
+  present in this checkout) decide SC-008, SC-009 and SC-012. SC-010 and SC-011 are manual and
+  need a teammate who did not build the branch. None of these has been run yet.
+- Risk: SC-009 states that the Accept button started 838 px from the top in V2. The developer's
+  own scratch measurement, with self-seeded data, put it at 860 px in both V2 and the new
+  build. The data differ, so this does not show a regression, but it also does not show the
+  boundary is met. Only the group's run can settle it.
+- Risk: for the recipient, delivery is shown after "Open details" (FR-009, A-12). The SC-011
+  tester should expect that step.
+
+### Constitution re-check (v1.1.0)
+
+| Principle | Check | Result |
+|---|---|---|
+| I. Spec-Bounded Scope | FR-015 comes from approved change request A4-CR-4, recorded in spec.md with source, requirement and acceptance criteria. Nothing beyond FR-015 is added. | PASS |
+| II. Traceability | Code comments, tests and tasks name A4-CR-4. | PASS |
+| III. Append-Only Case Record | No change to the event log or its derivations. | PASS |
+| IV. Mutual Acceptance Only | No change; Agreed still derives only from an `accept` event. | PASS |
+| V. Neutral, Equal Treatment | New text is in `strings.ts` and passes the word-list tests; both parents get the same words and equally prominent colours. | PASS |
+| VI. Tested, Separated Domain Logic | Only a read field was added to `record.ts`; it has no React dependency. | PASS |
+| VII. Prototype Simplicity | No new dependency or backend; 375 px still works, now also at twice the text size. | PASS |
+| VIII. Phased Review | The order was not followed: code came before the spec, plan and tasks. Recorded in spec.md's revision history and here. Q-7 stays `[NEEDS CLARIFICATION]`. | DEVIATION, recorded |

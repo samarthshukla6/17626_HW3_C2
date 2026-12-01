@@ -15,8 +15,8 @@ description: "Task list template for feature implementation"
 ## Format: `[ID] [P?] [Story] Description`
 
 - **[P]**: Can run in parallel (different files, no dependency on an incomplete task)
-- **[Story]**: Which user story this task belongs to (US1 to US5); omitted for Setup, Foundational, and Polish
-- Every task names the REQ ID(s) it serves
+- **[Story]**: Which user story this task belongs to (US1 to US6; US6 was added for A4-CR-4); omitted for Setup, Foundational, and Polish
+- Every task names the REQ ID(s) it serves, or the change-request ID for a requirement added by a change request (constitution v1.1.0)
 
 ## Path Conventions
 
@@ -329,3 +329,32 @@ Review of the deployed V2 found that the separate Home, Schedule, Requests and H
 
 - [x] T088 [US1] [US2] [US4] Replace the four areas with one screen in `frontend/src/app/App.tsx`: the next exchange with the following three as shortcuts, a Schedule calendar whose exchange days are buttons ("Open Fri 20 Nov") in `CustodyCalendar.tsx`, the chosen exchange with its original entry, pending or agreed change, its whole history and the "Request a change" form in the new `ExchangePanel.tsx`, the Requests panel with waiting requests first and the new request highlighted in `Requests.tsx`, and the full History. Retire `Home.tsx`, `Schedule.tsx`, `EventDetail.tsx` and `ActivityFeed.tsx`. The confirmation now clears when the viewer changes or another exchange is chosen (T085). Fix the parent illustrations in `ui/Avatar.tsx` so Melissa and Jason are drawn consistently with the interviews. Tests: `tests/app/app.test.tsx` (panels together, no navigation, choosing an exchange on the calendar), `tests/app/schedule.test.tsx` and `tests/app/t084-t085-review-fixes.test.tsx` updated; 101 tests pass. Browser check: no page scroll at 1440×900 and 1366×768, no sideways scroll at 375 px, full request, accept and decline flow as both parents, no banned word on screen. (F-15, REQ-01, REQ-02, REQ-03, REQ-07, REQ-13, FR-012, NFR-01)
 
+## Phase 11: A4 change request A4-CR-4 (FR-015)
+
+Ruth asked that whose weekend it is and how far a message got not depend on colours and little pictures (User Story 6, FR-015, SC-008 to SC-012). Two different kinds of work are listed here. Checked tasks are done by the developer. Unchecked tasks are the independent evaluation, which only the group can do; none of them has been run, and no acceptance criterion is claimed to have passed until it is.
+
+Order note: the implementation tasks T091 to T096 were committed (158a373) before the spec, plan and tasks were revised (T089, T090, and this phase). The tests in T091 were written after the implementation, so the "test fails first" rule in the Notes above was not followed for this phase.
+
+### Spec phase (done)
+
+- [x] T089 [US6] Revise `spec.md` for A4-CR-4: User Story 6, FR-015, SC-008 to SC-012 with AC-1 to AC-5 word for word, A4 Gherkin examples, edge cases, A-16, A-17, Q-7, SC-006 and SC-007 reconciled, and an honest revision-history entry. Record A-16, A-17 and Q-7 in `docs/goal-model.md` section 9 and add FR-015 under SP-8. Commit 468b857. (A4-CR-4)
+- [x] T090 Amend `.specify/memory/constitution.md` to v1.1.0 so an approved, documented change request may extend the original requirements, leaving `docs/initial-spec.md` unchanged. Commit 0c7e1c9. (A4-CR-4)
+
+### Implementation (done, commit 158a373)
+
+- [x] T091 [US6] Write `frontend/tests/app/a4-cr4-accessibility.test.tsx`: all 30 November day names hold weekday and date, the right parent and the right markers, for both parents, using the AC-1 data; the on-screen marked-day list and the M/J initials; exchange days still open in one click; focus moves to Confirm, back to Accept on Cancel, to Reason on Decline, and to the details list on Open details; the response announcement; the FR-012 word list for the new strings. (A4-CR-4, SC-008, SC-011, FR-006, FR-012)
+- [x] T092 [US6] Calendar in `frontend/src/app/CustodyCalendar.tsx`: table semantics over the existing grid, a description per day as the cell's accessible name, exchange buttons keep "Open <date>" with `aria-describedby`, visible M/J initials on an `aria-hidden` layer, legend keys for M, J and Today, the marked-day list, two-letter weekday headers. `ScheduleRow.pendingRequest` in `frontend/src/domain/record.ts`; new text in `frontend/src/copy/strings.ts`. (A4-CR-4, SC-008, SC-010, A-16, FR-001, FR-012)
+- [x] T093 [US6] Text that follows the browser text size in `frontend/src/index.css`: font sizes in `rem` with the root at 100% and body at `0.9375rem`, breakpoints in `em`, `minmax(0, 1fr)` calendar columns, wrapping chips and shortcuts. Identical at 16 px. (A4-CR-4, SC-009, A-17, NFR-01)
+- [x] T094 [US6] Contrast in `frontend/src/index.css`: darker faint, green, red and amber text tokens, and a paler background instead of opacity for plain calendar days. (A4-CR-4, SC-012)
+- [x] T095 [US6] Request cards and shortcuts: in `frontend/src/app/RequestCard.tsx` each card is an `article` with an `h4` heading, with focus management for Accept, Decline, Edit, Follow-up, Dispute and Open details; a polite live region in `frontend/src/app/Requests.tsx` announces the response; upcoming-exchange buttons in `frontend/src/app/App.tsx` say whose time begins. (A4-CR-4, SC-011, FR-006, FR-009)
+- [x] T096 Developer pre-check, not an acceptance result: `npm test` (110 tests: 101 existing, 9 new, all pass), `npm run build`, and a scratch Chrome + axe-core script written by the developer (not the group's `browser-checks.mjs`). Its readings are recorded in `docs/traceability.md` as developer evidence only. (A4-CR-4)
+
+### Independent evaluation (pending; to be done by the group)
+
+- [ ] T097 [US6] Run the group's `docs/a4/checks/ac1-calendar-names.test.tsx` as both parents with the AC-1 data, and record the number of passing days. Pass needs 30 of 30. (SC-008, AC-1)
+- [ ] T098 [US6] Run the group's `docs/a4/checks/browser-checks.mjs` for AC-2: the four ratios (minimum 1.75, target 2.0), sideways scrolling at 375 px with 32 px text, the Accept button's top at the default text size on 375×812 against the 838 px V2 boundary, no page scroll at 1440×900 and 1366×768, and accept or decline in two actions at both text sizes. (SC-009, AC-2, FR-006)
+- [ ] T099 [US6] AC-3, manual: a teammate who did not build the branch answers the five questions from greyscale and deuteranopia screenshots at 1440×900 and 375×812, as Jason, without hovering. Record each answer as right or wrong. Pass needs 5 of 5 in both filters. (SC-010, AC-3)
+- [ ] T100 [US6] AC-4, manual and timed: a teammate completes the four tasks with VoiceOver only, in Safari at 1440×900, as Jason. Record done or not done for each task, the time, and the words VoiceOver spoke. Pass needs 4 of 4 (target within 3 minutes). (SC-011, AC-4)
+- [ ] T101 [US6] Run the group's `browser-checks.mjs` axe-core audit at 1440×900 and 375×812, and record the serious and critical violation count with rule names. Pass needs 0 at both sizes. (SC-012, AC-5)
+- [ ] T102 Record the results of T097 to T101 in `docs/traceability.md`, and set FR-015's status from them. Any criterion below its minimum goes back through the spec as a finding, not straight into code. (depends on T097-T101)
+- [ ] T103 Take Q-7, and A-16 with it, to Melissa, Jason and Ruth. Until they answer, the calendar keeps the A-16 rule and no code changes. (Q-7, A-16)
