@@ -1,10 +1,25 @@
 # CoParent Record: spec-driven development sprint
 
-17-626 Requirements for Information Systems, Assignment 3. Team: Samarth Shukla, Kevin Huang.
+17-626 Requirements for Information Systems, Assignments 3 and 4. Team: Samarth Shukla, Kevin Huang.
 
 This repo holds our sprint for a co-parenting schedule and communication app for ABC Design Services. We used GitHub Spec Kit and an AI coding agent to go from stakeholder interviews to two working prototypes. The stakeholders are Melissa, who has primary custody, Jason, the co-parent and a long-haul truck driver, and Ruth, their family mediator.
 
 The sprint feature: a parent asks to change the custody schedule, and both parents can trust the record of what happened. A request is never blocked for short notice but the notice is recorded, a change only counts once both parents agree in writing, and every action is kept in an append-only record with honest, server-verified times.
+
+## Assignment 4: change requests and spec maintenance
+
+After using Prototype V2, the stakeholders sent four change requests about quality (A4-CR-1 to A4-CR-4). We analysed all four, selected A4-CR-4 (Ruth: whose weekend it is and how far a message got came across mostly through colours and little pictures), turned it into five measurable acceptance criteria, and each of us implemented it alone under a different spec maintenance mode. As a group of two we ran the living spec and discarded spec modes, the two extremes of keeping and dropping the existing specs.
+
+| # | Deliverable | Link |
+|---|---|---|
+| 1 | Mode branches | Kevin Huang, living spec: [`a4-living-hzykevin`](https://github.com/samarthshukla6/17626_HW3_C2/tree/a4-living-hzykevin). Samarth Shukla, discarded spec: [`a4-discarded-samarth`](https://github.com/samarthshukla6/17626_HW3_C2/tree/a4-discarded-samarth) |
+| 2 | Prototype V3 (living spec branch) | https://17626-hw-3-c2-v3.vercel.app |
+| 3 | Change request analysis | [docs/a4/analysis.md](docs/a4/analysis.md) |
+| 4 | Quality requirement and evidence | [docs/a4/quality-requirement.md](docs/a4/quality-requirement.md); evidence: [living](docs/a4/evidence-living.md), [discarded](docs/a4/evidence-discarded.md); session logs: [living](docs/a4/session-logs-living), [discarded](docs/a4/session-logs-discarded); acceptance checks: [docs/a4/checks](docs/a4/checks) |
+| 5 | Traceability matrix | [docs/traceability.md, section "A4 matrix (Prototype V3)"](docs/traceability.md#a4-matrix-prototype-v3) |
+| 6 | Learning log | [docs/a4/learning-log-a4.md](docs/a4/learning-log-a4.md) |
+
+Prototype V2 stays deployed at https://17626-hw-3-c2-v2-two.vercel.app/ for comparison. The goal model changes for A4 are in [docs/goal-model.md](docs/goal-model.md) section 9.
 
 ## Deliverables
 
@@ -78,3 +93,6 @@ npm run dev
 | Samarth Shukla | Steps 1 to 3: merged both A2 goal models, chose the sprint scope, analysed overlaps, dependencies and conflicts, wrote the initial spec, ran Spec Kit from constitution to implementation, reviewed every generated artifact, tested Prototype V1 in a browser and sent back two rounds of fixes, and deployed V1. In Step 6, verified V2 in a browser, fixed the four defects it found (F-11 to F-14), revised FR-002 and FR-003 for the one-screen layout (F-15) and rebuilt the V2 screen, and deployed V2. |
 | Kevin Huang | Steps 4 and 5: evaluated Prototype V1 against twelve scenarios, built the traceability matrix, classified findings F-1 to F-10, revised the goal model and the spec, and ran Spec Kit to plan, task and implement Prototype V2. |
 | Both | Learning log, README and the final check of both deployments. |
+| Samarth Shukla (A4, discarded spec) | Steps 1 to 3 with Kevin: drafted the change request analysis, the quality requirement and the group's acceptance checks, and measured the V2 baseline. Steps 4 and 5: implemented A4-CR-4 alone in discarded mode and wrote its evidence. Step 6: answered the colour-free questions (AC-3) and ran the keyboard walkthrough (AC-4) on the living branch, and updated the traceability matrix and this README. |
+| Kevin Huang (A4, living spec) | Steps 1 to 3 with Samarth: reviewed the analysis and argued the case for A4-CR-2 before the group settled on A4-CR-4. Steps 4 and 5: implemented A4-CR-4 alone in living mode, revised the constitution and spec, and wrote its evidence with an independent evaluation session. His branch is Prototype V3. |
+| Both (A4) | Ranking and selection of A4-CR-4, the choice of modes and of the V3 branch, and the A4 learning log. |

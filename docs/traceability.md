@@ -145,3 +145,35 @@ We class F-15 as a requirements issue rather than a defect, because V2 did what 
 | 10. Record actions | Passed. Edit, withdraw, follow-up, emergency claim and dispute note all appear with times. |
 | 11. Reload persistence | Passed, including an unsent offline request. |
 | 12. Role reversal and equal treatment | Passed. Melissa's request and Jason's response work the same way, and no banned word appeared on any screen. |
+
+## A4 matrix (Prototype V3)
+
+Prototype V3 is the living-spec branch `a4-living-hzykevin` at commit `18c465b`. The group chose it because its `spec.md` stays the single statement of intended behaviour, with FR-015, its rationale and the goal model kept together. The "Change request" column links each row to the change request that introduced or modified it; a dash means the row is unchanged from V2. The V1 and V2 sections above are kept as they were.
+
+Evidence for V3 comes from the group's checks (`docs/a4/checks/`), the full test suite, and the regression walkthrough, all recorded in `docs/a4/evidence-living.md`. The discarded-spec branch `a4-discarded-samarth` met the same criteria (`docs/a4/evidence-discarded.md`) and is not the V3 build.
+
+| Requirement | Change request | V3 code / implementation | V3 evidence | V3 status |
+|---|---|---|---|---|
+| REQ-01 Original plan kept next to changes | A4-CR-4 (modified: calendar days named, court-plan time in the notes list) | `frontend/src/app/CustodyCalendar.tsx`; `frontend/src/domain/record.ts` (`pendingRequest`) | `req-01.test.ts`, `schedule.test.tsx`; AC-1 30/30 | Fully satisfied |
+| REQ-02 One screen shows the current state and waiting actions | A4-CR-4 (modified: requests named by heading, panels reachable by keyboard) | `frontend/src/app/App.tsx`; `frontend/src/app/Requests.tsx` | `req-02.test.ts`, `app.test.tsx`; no page scroll at 1440×900 and 1366×768 at the default text size | Fully satisfied |
+| REQ-03 Create a change request | - | unchanged | `req-03.test.ts`, `requestForm.test.tsx` | Fully satisfied |
+| REQ-04 Notice recorded, never blocks | - | unchanged | `req-04.test.ts` | Fully satisfied |
+| REQ-05 Status, silence never means yes | - | unchanged | `req-05.test.ts`, `queuedCard.test.tsx` | Fully satisfied |
+| REQ-06 Respond in two actions | A4-CR-4 (modified: focus moves to Confirm after Accept) | `frontend/src/app/RequestCard.tsx` | `req-06.test.ts`, `respond-flow.test.tsx`; Accept at 838 px on a 375×812 phone, as in V2 | Fully satisfied |
+| REQ-07 Agreed change shown at once | A4-CR-4 (modified: agreed change named as text on the day) | `frontend/src/app/CustodyCalendar.tsx` | `req-07.test.ts`; AC-3 question 3 (greyscale, 1440×900) | Fully satisfied |
+| REQ-08 Unanswered requests stay visible | - | unchanged | `req-08.test.ts` | Fully satisfied |
+| REQ-09 Separate, honest timestamps | A4-CR-4 (modified: details reachable and announced) | `frontend/src/app/RequestCard.tsx` | `req-09.test.ts`, `t083-delivery-on-reconnect.test.ts`; AC-3 questions 4 and 5 (greyscale, 1440×900) | Fully satisfied |
+| REQ-10 Nothing lost without signal | - | unchanged | `req-10.test.ts`, `autosave.test.ts` | Fully satisfied |
+| REQ-11 Append-only record | - | unchanged | `req-11.test.ts` | Fully satisfied |
+| REQ-12 Neutral wording, same for both parents | A4-CR-4 (modified: new day and progress labels) | `frontend/src/copy/strings.ts` | `req-12.test.ts`, `strings.test.ts`; no banned word in the browser walkthrough | Fully satisfied |
+| REQ-13 One event shows its whole history | - | unchanged | `req-13.test.ts` | Fully satisfied |
+| REQ-14 Emergency claims recorded, never judged | - | unchanged | `req-14.test.ts` | Fully satisfied |
+| FR-015 Readable without colour, pictures or small text (new) | A4-CR-4 (introduced) | `CustodyCalendar.tsx`, `RequestCard.tsx`, `Requests.tsx`, `App.tsx`, `record.ts`, `strings.ts`, `index.css`; spec: FR-015, User Story 6, SC-008 to SC-012 | AC-1 30/30; AC-2 every ratio 2.0, no sideways scroll; AC-3 5/5 in greyscale at 1440×900 (deuteranopia and 375 px answers not recorded); AC-4 4/4 by keyboard and accessibility tree (VoiceOver not run); AC-5 0 serious or critical; `a4-cr4-accessibility.test.tsx` (9 tests), 110/110 tests pass | Partly verified. AC-1, AC-2 and AC-5 met. AC-3 shown only for greyscale on a laptop; the formal AC-4 VoiceOver criterion is unverified (`evidence-living.md` §8 item 7) |
+
+### Change requests not implemented in A4
+
+| Change request | Classification | Decision | Where |
+|---|---|---|---|
+| A4-CR-1 (Jason) reach the request fast on a phone | Change of approach | Ranked 3; not selected, because the spec intent (FR-006) already holds. Bounded by AC-2: Accept no lower than 838 px | `docs/a4/analysis.md`; `docs/goal-model.md` §9 (O-1, X-9) |
+| A4-CR-2 (Melissa) keep personal parts out of the children's sight | Change of intent | Ranked 2; kept in the goal model, conflict X-8 with A4-CR-1 and F-15, open question Q-7 | `docs/a4/analysis.md`; `docs/goal-model.md` §9 (O-2, X-8, Q-7) |
+| A4-CR-3 (Jason) offline request after the app closes | No defect, works as specified (FR-010) | Ranked 4; nothing to implement | `docs/a4/analysis.md`; `docs/goal-model.md` §9 (O-3) |
