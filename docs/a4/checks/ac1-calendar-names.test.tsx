@@ -60,33 +60,47 @@ function dayPasses(day: number): boolean {
   );
 }
 
+// Generous limit: reading the accessible name of every element is slow in
+// jsdom (about 6 s per viewer on a slower machine), and Vitest's 5 s default
+// would report a timeout even when all 30 days pass.
+const AC1_TIMEOUT_MS = 120_000;
+
 describe("AC-1: every calendar day names its date, whose time it is and its markers", () => {
   beforeEach(freshApp);
 
-  it("names all 30 days of November 2026 (target 30/30, minimum 30/30)", async () => {
-    render(<App />);
-    const agreed = createRequest({
-      author: "Jason",
-      affectedScheduleEntryId: "weekend-1-pickup",
-      proposedTime: "2026-11-20T17:00:00.000Z",
-      reason: "Earlier finish",
-    });
-    if (agreed.ok) respond({ requestId: agreed.value.id, author: "Melissa", decision: "accept" });
-    createRequest({
-      author: "Jason",
-      affectedScheduleEntryId: "weekend-1-dropoff",
-      proposedTime: "2026-11-22T19:00:00.000Z",
-      reason: "Traffic on the way back",
-    });
-    // Switching viewer and back re-renders the app with the new state.
-    const user = userEvent.setup();
-    await user.click(screen.getByRole("button", { name: "Jason" }));
-    await user.click(screen.getByRole("button", { name: "Melissa" }));
-
-    const passing = Array.from({ length: 30 }, (_, i) => i + 1).filter(dayPasses);
-    const failing = Array.from({ length: 30 }, (_, i) => i + 1).filter((d) => !passing.includes(d));
-    console.log(`AC-1 result: ${passing.length}/30 days pass; failing: ${failing.join(", ") || "none"}`);
-    for (const d of failing.slice(0, 3)) console.log(`  ${d} Nov names: ${namesForDay(d).join(" | ") || "(no element names this day)"}`);
-    expect(passing.length).toBe(30);
-  });
+  it(
+    "names all 30 days of November 2026 as each parent (target 30/30, minimum 30/30)",
+    async () => {
+      render(<App />);
+      const agreed = createRequest({
+        author: "Jason",
+        affectedScheduleEntryId: "weekend-1-pickup",
+        proposedTime: "2026-11-20T17:00:00.000Z",
+        reason: "Earlier finish",
+      });
+      if (agreed.ok) respond({ requestId: agreed.value.id, author: "Melissa", decision: "accept" });
+      createRequest({
+        author: "Jason",
+        affectedScheduleEntryId: "weekend-1-dropoff",
+        proposedTime: "2026-11-22T19:00:00.000Z",
+        reason: "Traffic on the way back",
+      });
+      // Switching viewer re-renders the app with the new state. The criterion
+      // asks for "either parent", so the 30 days are read once as each parent.
+      const user = userEvent.setup();
+      const results: Record<string, number> = {};
+      for (const viewer of ["Jason", "Melissa"] as const) {
+        await user.click(screen.getByRole("button", { name: viewer }));
+        const passing = Array.from({ length: 30 }, (_, i) => i + 1).filter(dayPasses);
+        const failing = Array.from({ length: 30 }, (_, i) => i + 1).filter((d) => !passing.includes(d));
+        results[viewer] = passing.length;
+        console.log(`AC-1 result as ${viewer}: ${passing.length}/30 days pass; failing: ${failing.join(", ") || "none"}`);
+        for (const d of failing.slice(0, 3)) console.log(`  ${d} Nov names: ${namesForDay(d).join(" | ") || "(no element names this day)"}`);
+      }
+      const worst = Math.min(...Object.values(results));
+      console.log(`AC-1 result: ${worst}/30 days pass (lower of the two parents)`);
+      expect(results).toEqual({ Jason: 30, Melissa: 30 });
+    },
+    AC1_TIMEOUT_MS,
+  );
 });
